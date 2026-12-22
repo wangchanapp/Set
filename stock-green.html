@@ -47,7 +47,7 @@
     .hero,.grid{grid-template-columns:1fr}
     .card{padding:18px}
     .decor{width:180px;height:120px;opacity:.35}
-    svg{min-width:420px}
+    svg,.chart-wrap svg{min-width:0}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -139,7 +139,8 @@ function render(d){
   $("newsCard").style.display = d.news ? "" : "none";
 
   const maxAbs = Math.max(...d.rows.map(r=>Math.abs(r.amount)), 1);
-  const W=640,H=280,pad={l:8,r:8,t:28,b:36};
+  const containerW = $("chart").clientWidth || 640;
+  const W=Math.min(640, Math.max(320, containerW)), H=280, pad={l:8,r:8,t:28,b:36};
   const chartW=W-pad.l-pad.r, chartH=H-pad.t-pad.b;
   const slot=chartW/d.rows.length, barW=Math.min(64, slot*.62);
   const zeroY = d.rows.some(r=>r.amount<0) ? pad.t+chartH/2 : pad.t+chartH;
