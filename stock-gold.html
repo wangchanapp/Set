@@ -27,14 +27,13 @@
   .decor{position:absolute;right:0;top:0;width:280px;height:180px;opacity:.6;pointer-events:none}
   .symbol{font-size:clamp(42px,7vw,64px);line-height:1;font-weight:800;letter-spacing:-.02em;position:relative}
   .symbol span{color:var(--navy-2)}
+  .symbol .name{font-size:clamp(22px,4vw,34px);font-weight:600;color:var(--ink);letter-spacing:0}
   .chg-value{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.1}
   .chg-value.gain{color:var(--up)}
   .chg-value.loss{color:var(--down)}
   .chg-value.flat{color:var(--muted)}
   .chg-label{margin:8px 0 0;color:var(--muted);font-size:14px;font-weight:600}
   .business{margin:14px 0 0;color:#5a4a28;max-width:62ch;position:relative}
-  .meta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;position:relative}
-  .meta span{background:#f7ecd0;border:1px solid var(--line);border-radius:8px;padding:5px 10px}
   .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
   h2{margin:0 0 14px;font-size:19px}
   h2 small{color:var(--muted);font-weight:500;font-size:13px}
@@ -57,23 +56,28 @@
   <section class="hero" aria-live="polite">
     <article class="card">
       <svg class="decor" viewBox="0 0 280 180" aria-hidden="true">
-        <g stroke="#c99a2e" stroke-width="1.5" opacity=".8">
-          <path d="M230 90 L230 10 M230 90 L230 170 M230 90 L150 90 M230 90 L310 90 M230 90 L170 30 M230 90 L290 30 M230 90 L170 150 M230 90 L290 150"/>
+        <defs>
+          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#c99a2e"/>
+            <stop offset="1" stop-color="#1e7a3c"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <path d="M-10 55 C 50 25, 110 85, 170 55 S 270 35, 290 55" stroke="#c99a2e" stroke-width="2.5" opacity=".8"/>
+          <path d="M-10 90 C 50 60, 110 120, 170 90 S 270 70, 290 90" stroke="#7a5a1e" stroke-width="2" opacity=".6"/>
+          <path d="M-10 125 C 50 95, 110 155, 170 125 S 270 105, 290 125" stroke="#1e7a3c" stroke-width="2" opacity=".6"/>
+          <path d="M-10 160 C 50 135, 110 175, 170 155 S 270 140, 290 160" stroke="url(#g3)" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/>
         </g>
-        <circle cx="230" cy="90" r="42" fill="#c99a2e" opacity=".22"/>
-        <circle cx="230" cy="90" r="26" fill="#b8860b" opacity=".35"/>
-        <circle cx="230" cy="90" r="10" fill="#7a5a1e"/>
-        <g fill="none" stroke="#b8860b" stroke-width="1.2" opacity=".55">
-          <path d="M20 20 L55 55 L20 90 L-15 55 Z"/>
-          <path d="M70 20 L105 55 L70 90 L35 55 Z"/>
-          <path d="M20 90 L55 125 L20 160 L-15 125 Z"/>
-          <path d="M70 90 L105 125 L70 160 L35 125 Z"/>
+        <g fill="#c99a2e">
+          <circle cx="55" cy="45" r="5"/><circle cx="135" cy="75" r="5"/><circle cx="215" cy="50" r="5"/>
+          <circle cx="95" cy="115" r="4"/><circle cx="185" cy="110" r="4"/><circle cx="255" cy="135" r="4"/>
         </g>
-        <path d="M20 155 L70 125 L120 140 L170 105 L220 115 L270 70" fill="none" stroke="#7a5a1e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 6"/>
+        <g fill="#1e7a3c">
+          <circle cx="75" cy="85" r="4"/><circle cx="165" cy="135" r="4"/><circle cx="235" cy="85" r="4"/>
+        </g>
       </svg>
       <div class="symbol" id="symbol">—</div>
       <p class="business" id="business">Loading…</p>
-      <div class="meta" id="meta"></div>
     </article>
   </section>
 
@@ -106,7 +110,7 @@ const FALLBACK = {
   KCG: {symbol:"KCG", business:"ผลิตและจัดจำหน่ายอาหารและขนมตะวันตก (Western foods) แบ่งเป็น 3 กลุ่มผลิตภัณฑ์หลัก ได้แก่ ผลิตภัณฑ์ที่ทำจากนม (Dairy Products) ผลิตภัณฑ์เกี่ยวกับการประกอบอาหารและเบเกอรี่ (Food and Bakery Ingredients) และผลิตภัณฑ์บิสกิต (Biscuits)",
     news:"ในไตรมาส 3/2569 บริษัทฯ มีกำไรสุทธิ 143.1 ล้านบาท เพิ่มขึ้น 61.3% YoY",
     factsheet:[{year:"2023",amount:305},{year:"2024",amount:405},{year:"2025",amount:503},{year:"9m2025",amount:309},{year:"9m2026",amount:419}], chg_pct:35.5},
-  PTT: {symbol:"PTT", business:"ทดสอบทดสอบ",
+  PTT: {symbol:"PTT", name:"บริษัท ปตท. จำกัด (มหาชน)", business:"ทดสอบทดสอบ",
     factsheet:[{year:"2023",amount:112023},{year:"2024",amount:90072},{year:"2025",amount:90166},{year:"9m2025",amount:64631},{year:"9m2026",amount:118815,chg_pct:83.8}]}
 };
 
@@ -123,14 +127,15 @@ function normalize(data){
   let chg = Number.isFinite(+data.chg_pct) ? +data.chg_pct : rows.at(-1).chg_pct;
   if(chg===null && rows.length>1 && rows.at(-2).amount!==0)
     chg = (rows.at(-1).amount - rows.at(-2).amount) / rows.at(-2).amount * 100;
-  return {symbol:(data.symbol||"").toUpperCase(), business:data.business||"", news:data.news||"", rows, chg};
+  return {symbol:(data.symbol||"").toUpperCase(), name:data.name||"", business:data.business||"", news:data.news||"", rows, chg};
 }
 
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
 function render(d){
-  document.title = `${d.symbol} — SET Stock (Gold)`;
-  $("symbol").innerHTML = d.symbol ? `<span>${d.symbol}</span>` : "—";
+  document.title = d.name ? `${d.symbol}-${d.name} — SET Stock (Gold)` : `${d.symbol} — SET Stock (Gold)`;
+  $("symbol").innerHTML = d.symbol ? `<span>${esc(d.symbol)}</span>${d.name ? `<span class="name">-${esc(d.name)}</span>` : ""}` : "—";
   $("business").textContent = d.business || "No business description in this file.";
-  $("meta").innerHTML = `<span>${d.rows.length} periods</span><span>Source: ${d.symbol}.json</span>`;
   const chgValue=$("chgValue"), chgLabel=$("chgLabel");
   if(d.chg===null){ chgValue.className="chg-value flat num"; chgValue.textContent="—"; chgLabel.textContent="No change data"; }
   else if(d.chg>0){ chgValue.className="chg-value gain num"; chgValue.textContent=pct(d.chg); chgLabel.textContent="Net profit gain"; }
