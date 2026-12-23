@@ -1,0 +1,470 @@
+[
+  {
+    "symbol": "ADVICE",
+    "note": ""
+  },
+  {
+    "symbol": "AIMIRT",
+    "note": ""
+  },
+  {
+    "symbol": "AKR",
+    "note": ""
+  },
+  {
+    "symbol": "APP",
+    "note": ""
+  },
+  {
+    "symbol": "ASP",
+    "note": ""
+  },
+  {
+    "symbol": "AYUD",
+    "note": ""
+  },
+  {
+    "symbol": "BIZ",
+    "note": ""
+  },
+  {
+    "symbol": "BGC",
+    "note": ""
+  },
+  {
+    "symbol": "CHAO",
+    "note": ""
+  },
+  {
+    "symbol": "CHG",
+    "note": ""
+  },
+  {
+    "symbol": "CPALL",
+    "note": ""
+  },
+  {
+    "symbol": "CPN",
+    "note": ""
+  },
+  {
+    "symbol": "CPNREIT",
+    "note": ""
+  },
+  {
+    "symbol": "CSC",
+    "note": ""
+  },
+  {
+    "symbol": "DRT",
+    "note": ""
+  },
+  {
+    "symbol": "EASTW",
+    "note": ""
+  },
+  {
+    "symbol": "EGCO",
+    "note": ""
+  },
+  {
+    "symbol": "FTREIT",
+    "note": ""
+  },
+  {
+    "symbol": "GABLE",
+    "note": ""
+  },
+  {
+    "symbol": "IRPC",
+    "note": ""
+  },
+  {
+    "symbol": "ITC",
+    "note": ""
+  },
+  {
+    "symbol": "INETREIT",
+    "note": ""
+  },
+  {
+    "symbol": "IMPACT",
+    "note": ""
+  },
+  {
+    "symbol": "KCG",
+    "note": ""
+  },
+  {
+    "symbol": "KGI",
+    "note": ""
+  },
+  {
+    "symbol": "MFEC",
+    "note": ""
+  },
+  {
+    "symbol": "MST",
+    "note": ""
+  },
+  {
+    "symbol": "MII",
+    "note": ""
+  },
+  {
+    "symbol": "NNCL",
+    "note": ""
+  },
+  {
+    "symbol": "NEO",
+    "note": ""
+  },
+  {
+    "symbol": "QH",
+    "note": ""
+  },
+  {
+    "symbol": "PTTEP",
+    "note": ""
+  },
+  {
+    "symbol": "PSH",
+    "note": ""
+  },
+  {
+    "symbol": "PTT",
+    "note": ""
+  },
+  {
+    "symbol": "PTTGC",
+    "note": ""
+  },
+  {
+    "symbol": "RBF",
+    "note": ""
+  },
+  {
+    "symbol": "RJH",
+    "note": ""
+  },
+  {
+    "symbol": "S",
+    "note": ""
+  },
+  {
+    "symbol": "SCC",
+    "note": ""
+  },
+  {
+    "symbol": "SCCC",
+    "note": ""
+  },
+  {
+    "symbol": "SPALI",
+    "note": ""
+  },
+  {
+    "symbol": "SPRIME",
+    "note": ""
+  },
+  {
+    "symbol": "SPVI",
+    "note": ""
+  },
+  {
+    "symbol": "SYNEX",
+    "note": ""
+  },
+  {
+    "symbol": "TACC",
+    "note": ""
+  },
+  {
+    "symbol": "TASCO",
+    "note": ""
+  },
+  {
+    "symbol": "TEAM",
+    "note": ""
+  },
+  {
+    "symbol": "THANI",
+    "note": ""
+  },
+  {
+    "symbol": "TIPH",
+    "note": ""
+  },
+  {
+    "symbol": "TOG",
+    "note": ""
+  },
+  {
+    "symbol": "TKN",
+    "note": ""
+  },
+  {
+    "symbol": "TNR",
+    "note": ""
+  },
+  {
+    "symbol": "TQR",
+    "note": ""
+  },
+  {
+    "symbol": "TVO",
+    "note": ""
+  },
+  {
+    "symbol": "TWPC",
+    "note": ""
+  },
+  {
+    "symbol": "VCOM",
+    "note": ""
+  },
+  {
+    "symbol": "WHAUP",
+    "note": ""
+  },
+  {
+    "symbol": "WINNER",
+    "note": ""
+  },
+  {
+    "symbol": "XO",
+    "note": ""
+  },
+  {
+    "symbol": "AIT",
+    "note": ""
+  },
+  {
+    "symbol": "AP",
+    "note": ""
+  },
+  {
+    "symbol": "AXTRART",
+    "note": ""
+  },
+  {
+    "symbol": "B-WORK",
+    "note": ""
+  },
+  {
+    "symbol": "DIF",
+    "note": ""
+  },
+  {
+    "symbol": "EKH",
+    "note": ""
+  },
+  {
+    "symbol": "GPI",
+    "note": ""
+  },
+  {
+    "symbol": "HMPRO",
+    "note": ""
+  },
+  {
+    "symbol": "ICHI",
+    "note": ""
+  },
+  {
+    "symbol": "ILM",
+    "note": ""
+  },
+  {
+    "symbol": "KBANK",
+    "note": ""
+  },
+  {
+    "symbol": "MC",
+    "note": ""
+  },
+  {
+    "symbol": "NSL",
+    "note": ""
+  },
+  {
+    "symbol": "OSP",
+    "note": ""
+  },
+  {
+    "symbol": "SABINA",
+    "note": ""
+  },
+  {
+    "symbol": "SC",
+    "note": ""
+  },
+  {
+    "symbol": "SIRI",
+    "note": ""
+  },
+  {
+    "symbol": "SSTRT",
+    "note": ""
+  },
+  {
+    "symbol": "TISCO",
+    "note": ""
+  },
+  {
+    "symbol": "TLI",
+    "note": ""
+  },
+  {
+    "symbol": "TQM",
+    "note": ""
+  },
+  {
+    "symbol": "TSC",
+    "note": ""
+  },
+  {
+    "symbol": "TU",
+    "note": ""
+  },
+  {
+    "symbol": "AAI",
+    "note": ""
+  },
+  {
+    "symbol": "ALLA",
+    "note": ""
+  },
+  {
+    "symbol": "ASIAN",
+    "note": ""
+  },
+  {
+    "symbol": "AUCT",
+    "note": ""
+  },
+  {
+    "symbol": "BAM",
+    "note": ""
+  },
+  {
+    "symbol": "CPAXT",
+    "note": ""
+  },
+  {
+    "symbol": "DCC",
+    "note": ""
+  },
+  {
+    "symbol": "GAHREIT",
+    "note": ""
+  },
+  {
+    "symbol": "HUMAN",
+    "note": ""
+  },
+  {
+    "symbol": "HTC",
+    "note": ""
+  },
+  {
+    "symbol": "KJL",
+    "note": ""
+  },
+  {
+    "symbol": "LH",
+    "note": ""
+  },
+  {
+    "symbol": "M",
+    "note": ""
+  },
+  {
+    "symbol": "MEB",
+    "note": ""
+  },
+  {
+    "symbol": "NER",
+    "note": ""
+  },
+  {
+    "symbol": "NTV",
+    "note": ""
+  },
+  {
+    "symbol": "OR",
+    "note": ""
+  },
+  {
+    "symbol": "PCC",
+    "note": ""
+  },
+  {
+    "symbol": "PM",
+    "note": ""
+  },
+  {
+    "symbol": "PRTR",
+    "note": ""
+  },
+  {
+    "symbol": "QHHRREIT",
+    "note": ""
+  },
+  {
+    "symbol": "RATCH",
+    "note": ""
+  },
+  {
+    "symbol": "RPH",
+    "note": ""
+  },
+  {
+    "symbol": "SAPPE",
+    "note": ""
+  },
+  {
+    "symbol": "SCB",
+    "note": ""
+  },
+  {
+    "symbol": "SCGD",
+    "note": ""
+  },
+  {
+    "symbol": "SECURE",
+    "note": ""
+  },
+  {
+    "symbol": "SNP",
+    "note": ""
+  },
+  {
+    "symbol": "SNNP",
+    "note": ""
+  },
+  {
+    "symbol": "TFM",
+    "note": ""
+  },
+  {
+    "symbol": "TK",
+    "note": ""
+  },
+  {
+    "symbol": "TTW",
+    "note": ""
+  },
+  {
+    "symbol": "TPIPP",
+    "note": ""
+  },
+  {
+    "symbol": "WHABT",
+    "note": ""
+  },
+  {
+    "symbol": "WHART",
+    "note": ""
+  }
+]

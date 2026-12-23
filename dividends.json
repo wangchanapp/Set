@@ -1,0 +1,32 @@
+[
+  {
+    "symbol": "TVO",
+    "dividend_yield": 7.75,
+    "last": 28.4,
+    "percentChange": 0.35
+  },
+  {
+    "symbol": "TACC",
+    "dividend_yield": 7.55,
+    "last": 5.96,
+    "percentChange": -0.33
+  },
+  {
+    "symbol": "ADVICE",
+    "dividend_yield": 6.95,
+    "last": 6.04,
+    "percentChange": -0.66
+  },
+  {
+    "symbol": "PTT",
+    "dividend_yield": 6.53,
+    "last": 38.3,
+    "percentChange": 0.26
+  },
+  {
+    "symbol": "KCG",
+    "dividend_yield": 4.81,
+    "last": 12.05,
+    "percentChange": -0.41
+  }
+]

@@ -25,6 +25,12 @@
     box-shadow:var(--shadow);padding:22px;position:relative;overflow:hidden}
   .hero .card{border-top:3px solid var(--accent)}
   .decor{position:absolute;right:0;top:0;width:280px;height:180px;opacity:.6;pointer-events:none}
+  .dividend-decor{position:absolute;right:-14px;top:-10px;width:210px;height:110px;min-width:0;
+    opacity:.9;pointer-events:none;z-index:0;transform:rotate(-10deg)}
+  #dividendCard h2,#dividendChart{position:relative;z-index:1}
+  @media (max-width:760px){
+    .dividend-decor{width:150px;height:82px;min-width:0;opacity:.75}
+  }
   .symbol{font-size:clamp(42px,7vw,64px);line-height:1;font-weight:800;letter-spacing:-.02em;position:relative}
   .symbol span{color:var(--navy-2)}
   .symbol .name{font-size:clamp(22px,4vw,34px);font-weight:600;color:var(--ink);letter-spacing:0}
@@ -33,14 +39,14 @@
   .chg-value.loss{color:var(--down)}
   .chg-value.flat{color:var(--muted)}
   .chg-label{margin:8px 0 0;color:var(--muted);font-size:14px;font-weight:600}
-  .business{margin:14px 0 0;color:#5a4a28;max-width:62ch;position:relative}
+  .business{margin:14px 0 0;color:#5a4a28;max-width:62ch;position:relative;white-space:pre-line}
   .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
   h2{margin:0 0 14px;font-size:19px}
   h2 small{color:var(--muted);font-weight:500;font-size:13px}
   .chart-wrap{overflow-x:auto}
   svg{display:block;min-width:520px;width:100%;height:auto}
   .chart-wrap svg{min-width:520px}
-  .news{font-size:16px}
+  .news{font-size:16px;white-space:pre-line}
   footer{padding:0 0 28px;color:var(--muted);font-size:13px;text-align:center}
   @media (max-width:760px){
     .hero,.grid{grid-template-columns:1fr}
@@ -102,6 +108,61 @@
       <p class="news" id="news">No news in this file.</p>
     </article>
   </div>
+
+  <div class="grid">
+    <article class="card" id="dividendCard">
+      <svg class="dividend-decor" viewBox="0 0 220 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="banknote-front" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7e6a8"/>
+            <stop offset=".55" stop-color="#d9c46a"/>
+            <stop offset="1" stop-color="#8fb56a"/>
+          </linearGradient>
+          <linearGradient id="banknote-back" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e6efd2"/>
+            <stop offset="1" stop-color="#a8c98a"/>
+          </linearGradient>
+          <radialGradient id="coin-gold" cx=".35" cy=".3" r=".8">
+            <stop offset="0" stop-color="#ffe98a"/>
+            <stop offset=".6" stop-color="#d9b13a"/>
+            <stop offset="1" stop-color="#9a7a1e"/>
+          </radialGradient>
+        </defs>
+        <!-- Back banknote -->
+        <g transform="rotate(9 135 58)">
+          <rect x="58" y="16" width="152" height="80" rx="9" fill="url(#banknote-back)" stroke="#6f8f4e" stroke-width="2"/>
+          <rect x="66" y="24" width="136" height="64" rx="6" fill="none" stroke="#7a9a5a" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <ellipse cx="134" cy="56" rx="24" ry="19" fill="#fffdf0" stroke="#6f8f4e" stroke-width="1.5"/>
+          <circle cx="134" cy="50" r="8" fill="#8a7a55"/>
+          <path d="M118 72 C 122 62, 146 62, 150 72 Z" fill="#8a7a55"/>
+          <text x="76" y="42" font-size="16" font-weight="800" fill="#5a6f3a">100</text>
+          <text x="178" y="42" font-size="16" font-weight="800" fill="#5a6f3a">100</text>
+          <text x="134" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6f3a">฿</text>
+        </g>
+        <!-- Front banknote -->
+        <g transform="rotate(-8 85 67)">
+          <rect x="8" y="28" width="154" height="80" rx="9" fill="url(#banknote-front)" stroke="#7a5a1e" stroke-width="2"/>
+          <rect x="16" y="36" width="138" height="64" rx="6" fill="none" stroke="#7a5a1e" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <ellipse cx="85" cy="68" rx="24" ry="19" fill="#fffdf0" stroke="#7a5a1e" stroke-width="1.5"/>
+          <circle cx="85" cy="62" r="8" fill="#7a5a1e"/>
+          <path d="M69 84 C 73 74, 97 74, 101 84 Z" fill="#7a5a1e"/>
+          <text x="26" y="54" font-size="16" font-weight="800" fill="#7a5a1e">100</text>
+          <text x="128" y="54" font-size="16" font-weight="800" fill="#7a5a1e">100</text>
+          <text x="85" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#7a5a1e">฿</text>
+          <circle cx="24" cy="94" r="4" fill="#c99a2e"/><circle cx="146" cy="94" r="4" fill="#c99a2e"/>
+        </g>
+        <!-- Coins and sparkles -->
+        <circle cx="196" cy="92" r="14" fill="url(#coin-gold)" stroke="#7a5a1e" stroke-width="1.5"/>
+        <circle cx="196" cy="92" r="9" fill="none" stroke="#7a5a1e" stroke-width="1.2"/>
+        <circle cx="196" cy="92" r="3" fill="#7a5a1e"/>
+        <circle cx="18" cy="18" r="9" fill="url(#coin-gold)" stroke="#7a5a1e" stroke-width="1.2"/>
+        <path d="M205 18 L207 24 L213 26 L207 28 L205 34 L203 28 L197 26 L203 24 Z" fill="#c99a2e"/>
+        <path d="M38 108 L39 112 L43 113 L39 114 L38 118 L37 114 L33 113 L37 112 Z" fill="#1e7a3c"/>
+      </svg>
+      <h2>Dividend by year <small>THB per share</small></h2>
+      <div class="chart-wrap" id="dividendChart"></div>
+    </article>
+  </div>
 </main>
 <footer>Data comes only from the JSON file for the selected stock. Amounts are shown as stored in the file.</footer>
 
@@ -109,9 +170,11 @@
 const FALLBACK = {
   KCG: {symbol:"KCG", business:"ผลิตและจัดจำหน่ายอาหารและขนมตะวันตก (Western foods) แบ่งเป็น 3 กลุ่มผลิตภัณฑ์หลัก ได้แก่ ผลิตภัณฑ์ที่ทำจากนม (Dairy Products) ผลิตภัณฑ์เกี่ยวกับการประกอบอาหารและเบเกอรี่ (Food and Bakery Ingredients) และผลิตภัณฑ์บิสกิต (Biscuits)",
     news:"ในไตรมาส 3/2569 บริษัทฯ มีกำไรสุทธิ 143.1 ล้านบาท เพิ่มขึ้น 61.3% YoY",
-    factsheet:[{year:"2023",amount:305},{year:"2024",amount:405},{year:"2025",amount:503},{year:"9m2025",amount:309},{year:"9m2026",amount:419}], chg_pct:35.5},
+    factsheet:[{year:"2023",amount:305},{year:"2024",amount:405},{year:"2025",amount:503},{year:"9m2025",amount:309},{year:"9m2026",amount:419}], chg_pct:35.5,
+    dividendByYear:[{year:2023,dividend:0.3},{year:2024,dividend:0.41},{year:2025,dividend:0.51},{year:2026,dividend:0.17}], est_dividend:"0.58"},
   PTT: {symbol:"PTT", name:"บริษัท ปตท. จำกัด (มหาชน)", business:"ทดสอบทดสอบ",
-    factsheet:[{year:"2023",amount:112023},{year:"2024",amount:90072},{year:"2025",amount:90166},{year:"9m2025",amount:64631},{year:"9m2026",amount:118815,chg_pct:83.8}]}
+    factsheet:[{year:"2023",amount:112023},{year:"2024",amount:90072},{year:"2025",amount:90166},{year:"9m2025",amount:64631},{year:"9m2026",amount:118815,chg_pct:83.8}],
+    dividendByYear:[{year:2023,dividend:0.8},{year:2024,dividend:0.8},{year:2025,dividend:0.9},{year:2026,dividend:1.4}], est_dividend:"2.5"}
 };
 
 const $ = id => document.getElementById(id);
@@ -127,7 +190,12 @@ function normalize(data){
   let chg = Number.isFinite(+data.chg_pct) ? +data.chg_pct : rows.at(-1).chg_pct;
   if(chg===null && rows.length>1 && rows.at(-2).amount!==0)
     chg = (rows.at(-1).amount - rows.at(-2).amount) / rows.at(-2).amount * 100;
-  return {symbol:(data.symbol||"").toUpperCase(), name:data.name||"", business:data.business||"", news:data.news||"", rows, chg};
+  const dividends = Array.isArray(data.dividendByYear) ? data.dividendByYear
+    .filter(r => r && Number.isFinite(+r.year) && Number.isFinite(+r.dividend))
+    .map(r => ({year:+r.year, dividend:+r.dividend}))
+    .sort((a,b) => a.year - b.year) : [];
+  const estDividend = (data.est_dividend !== undefined && data.est_dividend !== null && data.est_dividend !== "" && Number.isFinite(+data.est_dividend)) ? +data.est_dividend : null;
+  return {symbol:(data.symbol||"").toUpperCase(), name:data.name||"", business:data.business||"", news:data.news||"", rows, chg, dividends, estDividend};
 }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -163,13 +231,44 @@ function render(d){
   });
   svg+="</svg>";
   $("chart").innerHTML=svg;
+
+  renderDividendChart(d.dividends, d.estDividend);
+}
+
+function renderDividendChart(dividends, estDividend){
+  const card=$("dividendCard");
+  const bars = (dividends || []).map(r => ({label:String(r.year), dividend:r.dividend, isEst:false}));
+  if(Number.isFinite(estDividend)) bars.push({label:"Est Div", dividend:estDividend, isEst:true});
+  if(!bars.length){ card.style.display="none"; return; }
+  card.style.display="";
+  const maxAbs = Math.max(...bars.map(r=>Math.abs(r.dividend)), 1);
+  const containerW = $("dividendChart").clientWidth || 640;
+  const W=Math.min(640, Math.max(320, containerW)), H=280, pad={l:8,r:8,t:28,b:36};
+  const chartW=W-pad.l-pad.r, chartH=H-pad.t-pad.b;
+  const slot=chartW/bars.length, barW=Math.min(64, slot*.62);
+  const hasNegative = bars.some(r=>r.dividend<0);
+  const zeroY = hasNegative ? pad.t+chartH/2 : pad.t+chartH;
+  const y = v => zeroY - (v/maxAbs)*(hasNegative ? chartH/2 : chartH);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dividend by year bar chart">`;
+  [0,.5,1].forEach(f=>{ const yy=pad.t+chartH*f; svg+=`<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="#e8d9b0" stroke-dasharray="3 4"/>`; });
+  svg+=`<line x1="${pad.l}" y1="${zeroY}" x2="${W-pad.r}" y2="${zeroY}" stroke="#cbb98a"/>`;
+  bars.forEach((r,i)=>{
+    const x=pad.l+slot*i+(slot-barW)/2, top=y(r.dividend), h=Math.abs(y(r.dividend)-zeroY);
+    const fill = r.isEst ? "#1e7a3c" : (r.dividend<0 ? "#a83232" : "#b8860b");
+    const extra = r.isEst ? ` stroke="#7a5a1e" stroke-width="2" stroke-dasharray="5 4"` : "";
+    svg+=`<rect x="${x}" y="${Math.min(top,zeroY)}" width="${barW}" height="${h}" rx="6" fill="${fill}"${extra}/>`;
+    svg+=`<text x="${x+barW/2}" y="${Math.min(top,zeroY)-8}" text-anchor="middle" font-size="13" font-weight="700" fill="#3a2a12">${r.dividend.toFixed(2)}</text>`;
+    svg+=`<text x="${x+barW/2}" y="${H-12}" text-anchor="middle" font-size="13" font-weight="${r.isEst?"700":"400"}" fill="${r.isEst?"#1e7a3c":"#8a7a55"}">${r.label}</text>`;
+  });
+  svg+="</svg>";
+  $("dividendChart").innerHTML=svg;
 }
 
 async function loadSymbol(symbol, {fallback=true}={}){
   symbol=(symbol||"KCG").toUpperCase();
   if(!validSymbol(symbol)) return;
   try{
-    const res=await fetch(`${encodeURIComponent(symbol)}.json`, {cache:"no-store"});
+    const res=await fetch(`stocks/${encodeURIComponent(symbol)}.json`, {cache:"no-store"});
     if(!res.ok) throw new Error(`HTTP ${res.status}`);
     render(normalize(await res.json()));
   }catch(e){

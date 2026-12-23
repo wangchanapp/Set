@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dividend Yield Ranking — SET Stock (Gold)</title>
+<meta name="description" content="Gold-themed dividend yield ranking loaded from dividends.json.">
+<style>
+  :root{
+    --paper:#fdf6e3; --card:#fffdf6; --ink:#3a2a12; --muted:#8a7a55;
+    --line:#e8d9b0; --navy:#7a5a1e; --navy-2:#b8860b;
+    --up:#1e7a3c; --down:#a83232; --accent:#c99a2e;
+    --radius:18px; --shadow:0 10px 30px rgba(122,90,30,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 550px at 15% -10%, #fbeec2 0%, var(--paper) 55%);
+    color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Thai",sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased}
+  .num{font-variant-numeric:tabular-nums}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  main{padding:28px 0 48px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px;position:relative;overflow:hidden}
+  .card{border-top:3px solid var(--accent)}
+  .decor{position:absolute;right:14px;top:12px;width:110px;height:82px;opacity:.9;pointer-events:none}
+  h2,#tableWrap{position:relative;z-index:1}
+  h2{margin:0 0 14px;font-size:19px}
+  h2 small{color:var(--muted);font-weight:500;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{color:var(--muted);font-size:12px;font-weight:700;text-align:right;padding:10px 12px;
+    border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child{text-align:left}
+  td{padding:12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  td:first-child{text-align:left}
+  td.symbol-cell{font-weight:800;color:var(--navy-2)}
+  td.symbol-cell a{color:var(--navy-2);text-decoration:none}
+  td.symbol-cell a:hover{text-decoration:underline}
+  td.gain{color:var(--up);font-weight:700}
+  td.loss{color:var(--down);font-weight:700}
+  td.yield{color:var(--up);font-weight:800}
+  .empty{color:var(--muted);font-size:16px}
+  footer{padding:0 0 28px;color:var(--muted);font-size:13px;text-align:center}
+  @media (max-width:760px){
+    .card{padding:18px}
+    .decor{width:80px;height:60px;opacity:.85}
+    table{font-size:14px}
+    th,td{padding:10px 8px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <article class="card">
+    <svg class="decor" viewBox="0 0 120 90" aria-hidden="true">
+      <defs>
+        <radialGradient id="coin-gold" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#ffe98a"/>
+          <stop offset=".6" stop-color="#d9b13a"/>
+          <stop offset="1" stop-color="#9a7a1e"/>
+        </radialGradient>
+      </defs>
+      <circle cx="38" cy="58" r="22" fill="url(#coin-gold)" stroke="#7a5a1e" stroke-width="1.5"/>
+      <circle cx="38" cy="58" r="15" fill="none" stroke="#7a5a1e" stroke-width="1.2"/>
+      <circle cx="38" cy="58" r="4" fill="#7a5a1e"/>
+      <circle cx="82" cy="42" r="18" fill="url(#coin-gold)" stroke="#7a5a1e" stroke-width="1.5"/>
+      <circle cx="82" cy="42" r="12" fill="none" stroke="#7a5a1e" stroke-width="1.2"/>
+      <circle cx="82" cy="42" r="3" fill="#7a5a1e"/>
+      <circle cx="98" cy="68" r="10" fill="url(#coin-gold)" stroke="#7a5a1e" stroke-width="1.2"/>
+      <path d="M14 18 L16 23 L21 25 L16 27 L14 32 L12 27 L7 25 L12 23 Z" fill="#c99a2e"/>
+      <path d="M104 14 L105 18 L109 19 L105 20 L104 24 L103 20 L99 19 L103 18 Z" fill="#1e7a3c"/>
+    </svg>
+    <h2>Dividend Ranking</h2>
+    <div id="tableWrap"></div>
+  </article>
+</main>
+<footer>Data comes only from dividends.json. Amounts are shown as stored in the file.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = n => (n>0?"▲ ":"▼ ") + Math.abs(n).toFixed(2) + "%";
+const pctClass = n => n>0 ? "gain" : n<0 ? "loss" : "flat";
+
+function normalize(data){
+  if(!Array.isArray(data)) throw new Error("dividends.json is not an array");
+  const rows = data.filter(r => r && typeof r.symbol==="string" && r.symbol.trim()
+    && Number.isFinite(+r.dividend_yield) && Number.isFinite(+r.last)
+    && Number.isFinite(+r.percentChange))
+    .map(r => ({symbol:r.symbol.trim().toUpperCase(), dividend_yield:+r.dividend_yield,
+      last:+r.last, percentChange:+r.percentChange}))
+    .sort((a,b) => b.dividend_yield - a.dividend_yield);
+  if(!rows.length) throw new Error("No valid rows in dividends.json");
+  return rows;
+}
+
+function render(rows){
+  document.title = "Dividend Yield Ranking — SET Stock (Gold)";
+  $("tableWrap").innerHTML = `<table>
+    <thead><tr><th>Symbol</th><th>Dividend Yield</th><th>Last</th><th>% Change</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr>
+      <td class="symbol-cell num"><a href="stock-gold.html?symbol=${encodeURIComponent(r.symbol)}">${esc(r.symbol)}</a></td>
+      <td class="yield num">${r.dividend_yield.toFixed(2)}%</td>
+      <td class="num">${r.last.toFixed(2)}</td>
+      <td class="${pctClass(r.percentChange)} num">${pct(r.percentChange)}</td>
+    </tr>`).join("")}</tbody></table>`;
+}
+
+function showEmpty(message){
+  $("tableWrap").innerHTML = `<p class="empty">${esc(message)}</p>`;
+}
+
+async function load(){
+  try{
+    const res = await fetch("dividends.json", {cache:"no-store"});
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    render(normalize(await res.json()));
+  }catch(e){
+    showEmpty("dividends.json not found or has no valid rows. Press Export in the watchlist GUI to create it.");
+  }
+}
+load();
+</script>
+</body>
+</html>
