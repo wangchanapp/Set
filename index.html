@@ -48,6 +48,12 @@
     th,td{padding:10px 8px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  /* แมวเดิน 9 เฟรม (พื้นหลังใส) */
+  .walking-cat-stage{position:relative;overflow:hidden;min-height:107px;margin:0 auto}
+  .walking-cat{position:absolute;bottom:0;left:0;width:140px;height:107px;
+    background-image:url("cat_frames/sprite-sheet.png");background-repeat:no-repeat;
+    background-size:1260px 107px; /* sprite 2520x214 ลด 50% */
+    will-change:transform;pointer-events:none}
 </style>
 </head>
 <body>
@@ -75,6 +81,11 @@
     <div id="tableWrap"></div>
   </article>
 </main>
+
+<div class="walking-cat-stage" id="walkingCatStage">
+  <div class="walking-cat" id="walkingCat" aria-hidden="true"></div>
+</div>
+
 <footer>Data comes only from dividends.json. Amounts are shown as stored in the file.</footer>
 
 <script>
@@ -121,6 +132,33 @@ async function load(){
   }
 }
 load();
+</script>
+
+<script>
+  (function () {
+    const stage = document.getElementById('walkingCatStage');
+    const cat = document.getElementById('walkingCat');
+    if (!stage || !cat) return;
+    const FRAME_W = 140, FRAME_COUNT = 9, FRAME_MS = 130;
+    let frame = 0, x = 0, direction = 1;
+
+    function render() {
+      const maxX = Math.max(0, stage.clientWidth - FRAME_W);
+      x += direction * 4;
+      if (x >= maxX) { x = maxX; direction = -1; }
+      if (x <= 0) { x = 0; direction = 1; }
+      cat.style.transform =
+        `translateX(${x}px) scaleX(${direction === -1 ? -1 : 1})`;
+      cat.style.backgroundPosition = `${-frame * FRAME_W}px 0px`;
+    }
+
+    setInterval(() => {
+      frame = (frame + 1) % FRAME_COUNT;
+      render();
+    }, FRAME_MS);
+
+    render();
+  })();
 </script>
 </body>
 </html>
