@@ -29,14 +29,6 @@
   "chg_pct": 19.0,
   "dividendByYear": [
     {
-      "year": 2020,
-      "dividend": 0.17
-    },
-    {
-      "year": 2021,
-      "dividend": 0.33
-    },
-    {
       "year": 2022,
       "dividend": 0.36
     },
