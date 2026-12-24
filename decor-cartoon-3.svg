@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 165" width="220" height="165">
+  <defs>
+    <radialGradient id="coin" cx=".35" cy=".3" r=".85">
+      <stop offset="0" stop-color="#ffe98a"/><stop offset=".6" stop-color="#d9b13a"/><stop offset="1" stop-color="#9a7a1e"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="110" cy="108" rx="62" ry="42" fill="#f6a8c8" stroke="#d87a9e" stroke-width="2"/>
+  <circle cx="168" cy="104" r="18" fill="#f8c8d8" stroke="#d87a9e" stroke-width="2"/>
+  <circle cx="160" cy="100" r="2.5" fill="#3a2a12"/><circle cx="176" cy="100" r="2.5" fill="#3a2a12"/>
+  <path d="M74 74 L82 56 L94 66 Z" fill="#f6a8c8" stroke="#d87a9e" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="88" cy="94" r="5" fill="#3a2a12"/><circle cx="112" cy="94" r="5" fill="#3a2a12"/>
+  <circle cx="89" cy="93" r="1.6" fill="#fff"/><circle cx="113" cy="93" r="1.6" fill="#fff"/>
+  <path d="M96 106 Q104 112 112 106" fill="none" stroke="#7a3d55" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="88" y="64" width="44" height="7" rx="3.5" fill="#d87a9e"/>
+  <circle cx="110" cy="48" r="17" fill="url(#coin)" stroke="#7a5a1e" stroke-width="2"/>
+  <text x="110" y="56" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#5c3d0a">$</text>
+  <path d="M110 65 L110 70" stroke="#c99a2e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 148 L80 158 M136 148 L136 158" stroke="#d87a9e" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="52" cy="126" r="13" fill="url(#coin)" stroke="#7a5a1e" stroke-width="1.6"/>
+  <circle cx="172" cy="142" r="11" fill="url(#coin)" stroke="#7a5a1e" stroke-width="1.6"/>
+  <path d="M24 28 L26 34 L32 36 L26 38 L24 44 L22 38 L16 36 L22 34 Z" fill="#c99a2e"/>
+  <path d="M196 28 L197 33 L202 34 L197 35 L196 40 L195 35 L190 34 L195 33 Z" fill="#1e7a3c"/>
+</svg>
