@@ -157,9 +157,9 @@ function normalize(data){
   if(!Array.isArray(data)) throw new Error("dividends.json is not an array");
   const rows = data.filter(r => r && typeof r.symbol==="string" && r.symbol.trim()
     && Number.isFinite(+r.dividend_yield) && Number.isFinite(+r.last)
-    && Number.isFinite(+r.percentChange))
+    && Number.isFinite(+r.chg_pct))
     .map(r => ({symbol:r.symbol.trim().toUpperCase(), dividend_yield:+r.dividend_yield,
-      last:+r.last, percentChange:+r.percentChange}))
+      last:+r.last, chg_pct:+r.chg_pct}))
     .sort((a,b) => b.dividend_yield - a.dividend_yield);
   if(!rows.length) throw new Error("No valid rows in dividends.json");
   return rows;
@@ -168,12 +168,12 @@ function normalize(data){
 function render(rows){
   document.title = "Dividend Yield Ranking — SET Stock (Gold)";
   $("tableWrap").innerHTML = `<table>
-    <thead><tr><th>Symbol</th><th>Dividend Yield</th><th>Last</th><th>% Change</th></tr></thead>
+    <thead><tr><th>Symbol</th><th>Dividend Yield</th><th>Last</th><th>Growth</th></tr></thead>
     <tbody>${rows.map(r=>`<tr>
       <td class="symbol-cell num"><a href="stock-gold.html?symbol=${encodeURIComponent(r.symbol)}">${esc(r.symbol)}</a></td>
       <td class="yield num">${r.dividend_yield.toFixed(2)}%</td>
       <td class="num">${r.last.toFixed(2)}</td>
-      <td class="trend-cell">${trendIcon(r.percentChange)}</td>
+      <td class="trend-cell">${trendIcon(r.chg_pct)}</td>
     </tr>`).join("")}</tbody></table>`;
 }
 
