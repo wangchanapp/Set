@@ -25,7 +25,12 @@
   .card{border-top:3px solid var(--accent)}
   .decor{position:absolute;right:14px;top:12px;width:110px;height:82px;opacity:.9;pointer-events:none}
   h2,#tableWrap{position:relative;z-index:1}
-  h2{margin:0 0 14px;font-size:19px}
+  .logo{margin:0 0 14px;display:flex;align-items:center;gap:12px}
+  .logo-icon{width:48px;height:48px;flex:0 0 auto;filter:drop-shadow(0 3px 6px rgba(122,90,30,.25))}
+  .logo-text{font-size:26px;font-weight:800;letter-spacing:.5px;line-height:1.1}
+  .logo-text .gold{color:var(--navy-2)}
+  .logo-text .div{color:var(--ink)}
+  .logo-text .spark{color:var(--accent)}
   h2 small{color:var(--muted);font-weight:500;font-size:13px}
   table{width:100%;border-collapse:collapse;font-size:15px}
   th{color:var(--muted);font-size:12px;font-weight:700;text-align:right;padding:10px 12px;
@@ -39,6 +44,15 @@
   td.gain{color:var(--up);font-weight:700}
   td.loss{color:var(--down);font-weight:700}
   td.yield{color:var(--up);font-weight:800}
+  .trend{display:inline-flex;align-items:center;justify-content:center;width:34px;height:28px;
+    border-radius:999px;border:1px solid currentColor;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.08)}
+  .trend.up{color:var(--up);background:linear-gradient(180deg,#e7f6e9,#cdeccd)}
+  .trend.down{color:var(--down);background:linear-gradient(180deg,#fbe6e6,#f3cfcf)}
+  .trend.flat{color:var(--muted);background:linear-gradient(180deg,#f3eddc,#e9dfc2)}
+  .trend svg{width:16px;height:16px;display:block}
+  th:last-child{text-align:center}
+  td.trend-cell{text-align:center;vertical-align:middle}
+  td.trend-cell .trend{margin:0 auto}
   .empty{color:var(--muted);font-size:16px}
   footer{padding:0 0 28px;color:var(--muted);font-size:13px;text-align:center}
   @media (max-width:760px){
@@ -50,7 +64,9 @@
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   /* แมวเดิน 9 เฟรม (พื้นหลังใส) */
   .walking-cat-stage{position:relative;overflow:hidden;min-height:107px;margin:0 auto}
-  .walking-cat{position:absolute;bottom:0;left:0;width:140px;height:107px;
+  .cat-ground{position:absolute;left:0;right:0;bottom:0;height:46px;z-index:0;pointer-events:none}
+  .cat-ground svg{width:100%;height:100%;display:block}
+  .walking-cat{position:absolute;bottom:0;left:0;width:140px;height:107px;z-index:1;
     background-image:url("cat_frames/sprite-sheet.png");background-repeat:no-repeat;
     background-size:1260px 107px; /* sprite 2520x214 ลด 50% */
     will-change:transform;pointer-events:none}
@@ -59,40 +75,83 @@
 <body>
 <main class="wrap">
   <article class="card">
-    <svg class="decor" viewBox="0 0 120 90" aria-hidden="true">
-      <defs>
-        <radialGradient id="coin-gold" cx=".35" cy=".3" r=".8">
-          <stop offset="0" stop-color="#ffe98a"/>
-          <stop offset=".6" stop-color="#d9b13a"/>
-          <stop offset="1" stop-color="#9a7a1e"/>
-        </radialGradient>
-      </defs>
-      <circle cx="38" cy="58" r="22" fill="url(#coin-gold)" stroke="#7a5a1e" stroke-width="1.5"/>
-      <circle cx="38" cy="58" r="15" fill="none" stroke="#7a5a1e" stroke-width="1.2"/>
-      <circle cx="38" cy="58" r="4" fill="#7a5a1e"/>
-      <circle cx="82" cy="42" r="18" fill="url(#coin-gold)" stroke="#7a5a1e" stroke-width="1.5"/>
-      <circle cx="82" cy="42" r="12" fill="none" stroke="#7a5a1e" stroke-width="1.2"/>
-      <circle cx="82" cy="42" r="3" fill="#7a5a1e"/>
-      <circle cx="98" cy="68" r="10" fill="url(#coin-gold)" stroke="#7a5a1e" stroke-width="1.2"/>
-      <path d="M14 18 L16 23 L21 25 L16 27 L14 32 L12 27 L7 25 L12 23 Z" fill="#c99a2e"/>
-      <path d="M104 14 L105 18 L109 19 L105 20 L104 24 L103 20 L99 19 L103 18 Z" fill="#1e7a3c"/>
-    </svg>
-    <h2>Dividend Ranking</h2>
+    <img class="decor" src="decor-cartoon-3.svg" alt="" aria-hidden="true">
+    <h2 class="logo">
+      <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <radialGradient id="logo-coin" cx=".35" cy=".3" r=".85">
+            <stop offset="0" stop-color="#ffe98a"/>
+            <stop offset=".6" stop-color="#d9b13a"/>
+            <stop offset="1" stop-color="#9a7a1e"/>
+          </radialGradient>
+        </defs>
+        <circle cx="24" cy="24" r="21" fill="url(#logo-coin)" stroke="#7a5a1e" stroke-width="1.6"/>
+        <circle cx="24" cy="24" r="15" fill="none" stroke="#7a5a1e" stroke-width="1.1" opacity=".7"/>
+        <path d="M12 32 L19 26 L24 29 L32 19" fill="none" stroke="#5c3d0a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 19 L32 19 L32 24" fill="none" stroke="#5c3d0a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7 9 L8 12 L11 13 L8 14 L7 17 L6 14 L3 13 L6 12 Z" fill="#c99a2e"/>
+        <path d="M43 7 L44 9.5 L46.5 10.5 L44 11.5 L43 14 L41.5 11.5 L39 10.5 L41.5 9.5 Z" fill="#1e7a3c"/>
+      </svg>
+      <span class="logo-text"><span class="div">Dividend</span> <span class="gold">Ranking</span> <span class="spark">✦</span></span>
+    </h2>
     <div id="tableWrap"></div>
   </article>
 </main>
 
 <div class="walking-cat-stage" id="walkingCatStage">
+  <div class="cat-ground" aria-hidden="true">
+    <svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ground-gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#eef0c8"/>
+          <stop offset=".45" stop-color="#dfe6a8"/>
+          <stop offset="1" stop-color="#c8cf8f"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 18 Q 80 10 160 16 T 320 14 T 480 18 T 640 12 T 800 16 T 960 14 T 1120 18 T 1200 15 L1200 46 L0 46 Z" fill="url(#ground-gold)"/>
+      <path d="M0 26 Q 120 22 240 26 T 480 24 T 720 26 T 960 24 T 1200 26 L1200 46 L0 46 Z" fill="#b7c37e" opacity=".55"/>
+      <!-- grass tufts -->
+      <g fill="#7fae4d">
+        <path d="M40 32 L42 20 L46 30 L50 18 L54 32 Z"/>
+        <path d="M210 34 L212 22 L216 32 L220 20 L224 34 Z"/>
+        <path d="M390 33 L392 21 L396 31 L400 19 L404 33 Z"/>
+        <path d="M570 34 L572 22 L576 32 L580 20 L584 34 Z"/>
+        <path d="M750 33 L752 21 L756 31 L760 19 L764 33 Z"/>
+        <path d="M930 34 L932 22 L936 32 L940 20 L944 34 Z"/>
+        <path d="M1110 33 L1112 21 L1116 31 L1120 19 L1124 33 Z"/>
+      </g>
+      <!-- pebbles -->
+      <g>
+        <ellipse cx="130" cy="38" rx="11" ry="4" fill="#9a8f7a"/>
+        <ellipse cx="335" cy="40" rx="9" ry="3.5" fill="#c9b98a"/>
+        <ellipse cx="650" cy="39" rx="12" ry="4" fill="#8f8574"/>
+        <ellipse cx="860" cy="38" rx="9" ry="3.5" fill="#c9b98a"/>
+        <ellipse cx="1035" cy="40" rx="11" ry="4" fill="#9a8f7a"/>
+      </g>
+      <!-- flowers -->
+      <g>
+        <g transform="translate(85 28)"><circle r="3.5" fill="#f6a8c8"/><circle r="1.6" fill="#ffd76a"/></g>
+        <g transform="translate(280 27)"><circle r="3.5" fill="#ffcf6a"/><circle r="1.6" fill="#e86a8a"/></g>
+        <g transform="translate(480 28)"><circle r="3.5" fill="#f6a8c8"/><circle r="1.6" fill="#ffd76a"/></g>
+        <g transform="translate(700 27)"><circle r="3.5" fill="#ffcf6a"/><circle r="1.6" fill="#e86a8a"/></g>
+        <g transform="translate(905 28)"><circle r="3.5" fill="#f6a8c8"/><circle r="1.6" fill="#ffd76a"/></g>
+        <g transform="translate(1180 27)"><circle r="3.5" fill="#ffcf6a"/><circle r="1.6" fill="#e86a8a"/></g>
+      </g>
+    </svg>
+  </div>
   <div class="walking-cat" id="walkingCat" aria-hidden="true"></div>
 </div>
 
-<footer>Data comes only from dividends.json. Amounts are shown as stored in the file.</footer>
+
 
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pct = n => (n>0?"▲ ":"▼ ") + Math.abs(n).toFixed(2) + "%";
-const pctClass = n => n>0 ? "gain" : n<0 ? "loss" : "flat";
+const trendIcon = n => {
+  if (n > 0) return `<span class="trend up" role="img" aria-label="ขึ้น" title="ขึ้น"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L19 12 M12 4 L5 12 M12 4 L12 20"/></svg></span>`;
+  if (n < 0) return `<span class="trend down" role="img" aria-label="ลง" title="ลง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L19 12 M12 20 L5 12 M12 20 L12 4"/></svg></span>`;
+  return `<span class="trend flat" role="img" aria-label="คงที่" title="คงที่"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12 H19"/></svg></span>`;
+};
 
 function normalize(data){
   if(!Array.isArray(data)) throw new Error("dividends.json is not an array");
@@ -114,7 +173,7 @@ function render(rows){
       <td class="symbol-cell num"><a href="stock-gold.html?symbol=${encodeURIComponent(r.symbol)}">${esc(r.symbol)}</a></td>
       <td class="yield num">${r.dividend_yield.toFixed(2)}%</td>
       <td class="num">${r.last.toFixed(2)}</td>
-      <td class="${pctClass(r.percentChange)} num">${pct(r.percentChange)}</td>
+      <td class="trend-cell">${trendIcon(r.percentChange)}</td>
     </tr>`).join("")}</tbody></table>`;
 }
 
