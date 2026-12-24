@@ -325,7 +325,7 @@
     flex-direction:column;
     align-items:flex-end;
     gap:5px;
-    min-width:110px;
+    min-width:96px;
   }
   .yield-val{
     color:var(--up);
@@ -357,9 +357,9 @@
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    gap:5px;
-    min-width:96px;
-    padding:5px 11px;
+    gap:4px;
+    min-width:88px;
+    padding:5px 10px;
     border-radius:999px;
     font-size:13px;
     font-weight:700;
@@ -380,7 +380,7 @@
     background:#f3eddc;
     border-color:var(--line);
   }
-  .trend-pill svg{width:14px;height:14px;display:block}
+  .trend-pill svg{width:13px;height:13px;display:block;flex:0 0 auto}
 
   .empty{
     padding:36px 20px;
@@ -419,19 +419,34 @@
   }
 
   @media (max-width:760px){
-    main{padding:18px 0 28px}
-    .card{padding:20px 16px;border-radius:18px}
-    .header{padding-right:0}
-    .decor{width:76px;height:56px;opacity:.45;right:10px;top:10px}
-    .logo-text{font-size:23px}
-    .stats-grid{grid-template-columns:1fr;gap:10px}
-    .stat-box{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 14px}
-    .stat-value{font-size:18px}
+    .wrap{padding:0 10px}
+    main{padding:14px 0 24px}
+    .card{padding:16px 10px;border-radius:16px}
+    .header{padding-right:0;margin-bottom:14px}
+    .decor{width:64px;height:48px;opacity:.4;right:6px;top:6px}
+    .logo-icon{width:42px;height:42px}
+    .logo-text{font-size:21px}
+    .logo-sub{font-size:12px}
+    .stats-grid{grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+    .stat-box{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px}
+    .stat-value{font-size:17px}
     .stat-note{display:none}
-    table{font-size:14px}
-    thead th, td{padding:11px 10px}
-    .yield-wrap{min-width:80px}
-    .trend-pill{min-width:80px;font-size:12px;padding:4px 8px}
+    .toolbar{gap:8px;margin-bottom:10px}
+    .search-box{max-width:none}
+    .sort-hint{font-size:11.5px}
+
+    table{font-size:12.5px}
+    thead th{padding:10px 5px;font-size:10.5px;letter-spacing:.2px}
+    thead th.rank-col{width:36px}
+    td{padding:10px 5px}
+    .rank{width:22px;height:22px;font-size:11px}
+    .symbol-link{font-size:12.5px;padding:3px 6px;border-radius:7px}
+    .yield-wrap{min-width:0;gap:3px}
+    .yield-val{font-size:12.5px}
+    .yield-bar{height:4px;width:54px}
+    .price-val{font-size:12.5px}
+    .trend-pill{min-width:0;font-size:10.5px;padding:3px 6px;gap:2px}
+    .trend-pill svg{width:11px;height:11px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -527,7 +542,6 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-// ข้อมูลสำรองกรณีเปิดไฟล์ตรงๆ โดยไม่ผ่าน Web Server
 const FALLBACK_DATA = [
   { symbol: "MEB",   dividend_yield: 9.02, last: 9.98,  chg_pct: -14.0 },
   { symbol: "ASP",   dividend_yield: 8.70, last: 2.30,  chg_pct: 144.7 },
@@ -624,10 +638,10 @@ function renderTable(){
   $("tableWrap").innerHTML = `<table>
     <thead>
       <tr>
-        <th class="center" style="width:68px;cursor:default">#</th>
+        <th class="center rank-col" style="cursor:default">#</th>
         <th class="left ${sortKey==='symbol'?'active':''}" data-sort="symbol">Symbol ${sortArrow('symbol')}</th>
-        <th class="${sortKey==='dividend_yield'?'active':''}" data-sort="dividend_yield">Dividend Yield ${sortArrow('dividend_yield')}</th>
-        <th class="${sortKey==='last'?'active':''}" data-sort="last">Last (THB) ${sortArrow('last')}</th>
+        <th class="${sortKey==='dividend_yield'?'active':''}" data-sort="dividend_yield">Yield ${sortArrow('dividend_yield')}</th>
+        <th class="${sortKey==='last'?'active':''}" data-sort="last">Price ${sortArrow('last')}</th>
         <th class="center ${sortKey==='chg_pct'?'active':''}" data-sort="chg_pct">Growth ${sortArrow('chg_pct')}</th>
       </tr>
     </thead>
@@ -665,10 +679,6 @@ function renderTable(){
       renderTable();
     });
   });
-}
-
-function showEmpty(message){
-  $("tableWrap").innerHTML = `<p class="empty">${esc(message)}</p>`;
 }
 
 async function load(){
