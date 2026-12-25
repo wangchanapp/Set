@@ -1,359 +1,464 @@
 [
   {
+    "symbol": "GPI",
+    "dividend_yield": 9.71,
+    "last": 1.75,
+    "chg_pct": 13.2
+  },
+  {
     "symbol": "VCOM",
-    "dividend_yield": 9.11,
-    "last": 4.06,
-    "chg_pct": 11.7,
-    "return20": 6.84
+    "dividend_yield": 9.07,
+    "last": 4.08,
+    "chg_pct": 11.7
+  },
+  {
+    "symbol": "SIRI",
+    "dividend_yield": 9.03,
+    "last": 1.44,
+    "chg_pct": 3.3
   },
   {
     "symbol": "MEB",
-    "dividend_yield": 9.04,
-    "last": 9.96,
-    "chg_pct": -14.0,
-    "return20": 3.96
+    "dividend_yield": 9.02,
+    "last": 9.98,
+    "chg_pct": -14.0
   },
   {
     "symbol": "ASP",
     "dividend_yield": 8.62,
     "last": 2.32,
-    "chg_pct": 144.7,
-    "return20": 1.77
+    "chg_pct": 144.7
   },
   {
     "symbol": "BIZ",
-    "dividend_yield": 8.45,
-    "last": 5.92,
-    "chg_pct": 4.1,
-    "return20": 1.03
+    "dividend_yield": 8.42,
+    "last": 5.94,
+    "chg_pct": 4.1
   },
   {
     "symbol": "SPALI",
     "dividend_yield": 8.2,
     "last": 15.25,
-    "chg_pct": 7.6,
-    "return20": 4.45
+    "chg_pct": 7.6
+  },
+  {
+    "symbol": "MC",
+    "dividend_yield": 8.11,
+    "last": 11.1,
+    "chg_pct": 1.9
+  },
+  {
+    "symbol": "SC",
+    "dividend_yield": 8.06,
+    "last": 1.86,
+    "chg_pct": 0.1
   },
   {
     "symbol": "WINNER",
     "dividend_yield": 7.96,
     "last": 2.26,
-    "chg_pct": 2.4,
-    "return20": 1.8
-  },
-  {
-    "symbol": "TVO",
-    "dividend_yield": 7.75,
-    "last": 28.4,
-    "chg_pct": 38.2,
-    "return20": 3.62
-  },
-  {
-    "symbol": "TNR",
-    "dividend_yield": 7.68,
-    "last": 5.86,
-    "chg_pct": 47.0,
-    "return20": -3.28
+    "chg_pct": 2.4
   },
   {
     "symbol": "TACC",
-    "dividend_yield": 7.65,
-    "last": 5.88,
-    "chg_pct": 19.0,
-    "return20": -6.05
+    "dividend_yield": 7.71,
+    "last": 5.84,
+    "chg_pct": 19.0
+  },
+  {
+    "symbol": "TVO",
+    "dividend_yield": 7.69,
+    "last": 28.6,
+    "chg_pct": 38.2
+  },
+  {
+    "symbol": "AIT",
+    "dividend_yield": 7.69,
+    "last": 4.68,
+    "chg_pct": 4.1
+  },
+  {
+    "symbol": "TNR",
+    "dividend_yield": 7.63,
+    "last": 5.9,
+    "chg_pct": 47.0
   },
   {
     "symbol": "DRT",
     "dividend_yield": 7.58,
     "last": 5.28,
-    "chg_pct": 46.1,
-    "return20": 1.54
+    "chg_pct": 46.1
+  },
+  {
+    "symbol": "TSC",
+    "dividend_yield": 7.52,
+    "last": 15.95,
+    "chg_pct": -4.5
   },
   {
     "symbol": "GABLE",
-    "dividend_yield": 7.56,
-    "last": 4.76,
-    "chg_pct": 57.4,
-    "return20": 10.7
+    "dividend_yield": 7.5,
+    "last": 4.8,
+    "chg_pct": 57.4
   },
   {
     "symbol": "MFEC",
     "dividend_yield": 7.2,
     "last": 6.94,
-    "chg_pct": 31.6,
-    "return20": 8.1
+    "chg_pct": 31.6
   },
   {
     "symbol": "SCCC",
-    "dividend_yield": 7.14,
-    "last": 154.0,
-    "chg_pct": 23.7,
-    "return20": 2.66
+    "dividend_yield": 7.12,
+    "last": 154.5,
+    "chg_pct": 23.7
   },
   {
     "symbol": "KGI",
     "dividend_yield": 7.06,
     "last": 4.96,
-    "chg_pct": 54.7,
-    "return20": 3.33
+    "chg_pct": 54.7
+  },
+  {
+    "symbol": "ASIAN",
+    "dividend_yield": 7.04,
+    "last": 7.1,
+    "chg_pct": -19.1
+  },
+  {
+    "symbol": "SABINA",
+    "dividend_yield": 7.01,
+    "last": 15.7,
+    "chg_pct": 0.4
+  },
+  {
+    "symbol": "TQM",
+    "dividend_yield": 6.95,
+    "last": 15.1,
+    "chg_pct": -3.7
   },
   {
     "symbol": "ADVICE",
     "dividend_yield": 6.93,
     "last": 6.06,
-    "chg_pct": 83.5,
-    "return20": -3.81
+    "chg_pct": 83.5
+  },
+  {
+    "symbol": "ILM",
+    "dividend_yield": 6.85,
+    "last": 14.6,
+    "chg_pct": 24.7
   },
   {
     "symbol": "AKR",
-    "dividend_yield": 6.91,
-    "last": 0.94,
-    "chg_pct": 14.0,
-    "return20": null
+    "dividend_yield": 6.84,
+    "last": 0.95,
+    "chg_pct": 14.0
   },
   {
     "symbol": "QH",
     "dividend_yield": 6.82,
     "last": 1.32,
-    "chg_pct": 3.0,
-    "return20": -2.22
+    "chg_pct": 3.0
   },
   {
     "symbol": "TQR",
-    "dividend_yield": 6.82,
-    "last": 6.16,
-    "chg_pct": 13.5,
-    "return20": 1.0
+    "dividend_yield": 6.77,
+    "last": 6.2,
+    "chg_pct": 13.5
   },
   {
     "symbol": "NEO",
-    "dividend_yield": 6.8,
-    "last": 19.85,
-    "chg_pct": 36.8,
-    "return20": -5.88
+    "dividend_yield": 6.75,
+    "last": 20.0,
+    "chg_pct": 36.8
   },
   {
     "symbol": "NNCL",
-    "dividend_yield": 6.78,
-    "last": 1.77,
-    "chg_pct": 65.8,
-    "return20": -1.67
+    "dividend_yield": 6.74,
+    "last": 1.78,
+    "chg_pct": 65.8
   },
   {
     "symbol": "MST",
-    "dividend_yield": 6.68,
-    "last": 7.48,
-    "chg_pct": 90.7,
-    "return20": 0.54
+    "dividend_yield": 6.7,
+    "last": 7.46,
+    "chg_pct": 90.7
   },
   {
     "symbol": "TASCO",
-    "dividend_yield": 6.67,
-    "last": 15.0,
-    "chg_pct": 29.4,
-    "return20": -8.26
+    "dividend_yield": 6.69,
+    "last": 14.95,
+    "chg_pct": 29.4
+  },
+  {
+    "symbol": "DCC",
+    "dividend_yield": 6.61,
+    "last": 1.21,
+    "chg_pct": -7.4
   },
   {
     "symbol": "PTT",
     "dividend_yield": 6.56,
     "last": 38.1,
-    "chg_pct": 83.8,
-    "return20": 1.88
+    "chg_pct": 83.8
   },
   {
     "symbol": "PTTEP",
-    "dividend_yield": 6.32,
-    "last": 142.5,
-    "chg_pct": 25.6,
-    "return20": 1.43
+    "dividend_yield": 6.34,
+    "last": 142.0,
+    "chg_pct": 25.6
+  },
+  {
+    "symbol": "AP",
+    "dividend_yield": 6.3,
+    "last": 8.26,
+    "chg_pct": 4.9
+  },
+  {
+    "symbol": "AAI",
+    "dividend_yield": 6.28,
+    "last": 4.14,
+    "chg_pct": -15.4
   },
   {
     "symbol": "TOG",
     "dividend_yield": 6.27,
     "last": 7.18,
-    "chg_pct": 8.3,
-    "return20": 1.42
+    "chg_pct": 8.3
+  },
+  {
+    "symbol": "TISCO",
+    "dividend_yield": 6.15,
+    "last": 126.0,
+    "chg_pct": 5.7
   },
   {
     "symbol": "APP",
-    "dividend_yield": 6.15,
-    "last": 3.58,
-    "chg_pct": 19.2,
-    "return20": -2.19
+    "dividend_yield": 6.11,
+    "last": 3.6,
+    "chg_pct": 19.2
   },
   {
     "symbol": "THANI",
-    "dividend_yield": 6.0,
-    "last": 2.0,
-    "chg_pct": 32.0,
-    "return20": null
+    "dividend_yield": 6.03,
+    "last": 1.99,
+    "chg_pct": 32.0
   },
   {
     "symbol": "CSC",
-    "dividend_yield": 5.97,
-    "last": 48.6,
-    "chg_pct": 42.5,
-    "return20": 2.11
+    "dividend_yield": 5.98,
+    "last": 48.5,
+    "chg_pct": 42.5
+  },
+  {
+    "symbol": "ICHI",
+    "dividend_yield": 5.92,
+    "last": 16.05,
+    "chg_pct": -4.0
+  },
+  {
+    "symbol": "EKH",
+    "dividend_yield": 5.88,
+    "last": 5.1,
+    "chg_pct": 1.8
+  },
+  {
+    "symbol": "HUMAN",
+    "dividend_yield": 5.62,
+    "last": 5.34,
+    "chg_pct": -7.6
   },
   {
     "symbol": "TKN",
-    "dividend_yield": 5.66,
-    "last": 5.3,
-    "chg_pct": 48.1,
-    "return20": 0.38
+    "dividend_yield": 5.58,
+    "last": 5.38,
+    "chg_pct": 48.1
+  },
+  {
+    "symbol": "KBANK",
+    "dividend_yield": 5.58,
+    "last": 251.0,
+    "chg_pct": 3.4
+  },
+  {
+    "symbol": "ALLA",
+    "dividend_yield": 5.56,
+    "last": 1.08,
+    "chg_pct": -42.3
   },
   {
     "symbol": "SYNEX",
-    "dividend_yield": 5.47,
-    "last": 8.78,
-    "chg_pct": 15.3,
-    "return20": -1.35
+    "dividend_yield": 5.45,
+    "last": 8.8,
+    "chg_pct": 15.3
   },
   {
     "symbol": "SPVI",
-    "dividend_yield": 5.41,
-    "last": 3.14,
-    "chg_pct": 142.0,
-    "return20": 1.27
-  },
-  {
-    "symbol": "TEAM",
-    "dividend_yield": 5.39,
-    "last": 4.64,
-    "chg_pct": 106.3,
-    "return20": 3.11
+    "dividend_yield": 5.38,
+    "last": 3.16,
+    "chg_pct": 142.0
   },
   {
     "symbol": "ITC",
     "dividend_yield": 5.37,
     "last": 17.7,
-    "chg_pct": 13.1,
-    "return20": 4.41
+    "chg_pct": 13.1
+  },
+  {
+    "symbol": "TEAM",
+    "dividend_yield": 5.36,
+    "last": 4.66,
+    "chg_pct": 106.3
+  },
+  {
+    "symbol": "HMPRO",
+    "dividend_yield": 5.3,
+    "last": 6.42,
+    "chg_pct": -2.0
+  },
+  {
+    "symbol": "TU",
+    "dividend_yield": 5.24,
+    "last": 14.3,
+    "chg_pct": 3.5
   },
   {
     "symbol": "RBF",
     "dividend_yield": 5.06,
     "last": 4.94,
-    "chg_pct": 48.2,
-    "return20": 5.11
+    "chg_pct": 48.2
   },
   {
     "symbol": "EGCO",
-    "dividend_yield": 4.98,
-    "last": 130.5,
-    "chg_pct": 48.3,
-    "return20": -2.61
+    "dividend_yield": 5.0,
+    "last": 130.0,
+    "chg_pct": 48.3
   },
   {
     "symbol": "TWPC",
-    "dividend_yield": 4.88,
-    "last": 2.46,
-    "chg_pct": 7.8,
-    "return20": 1.67
+    "dividend_yield": 4.92,
+    "last": 2.44,
+    "chg_pct": 7.8
   },
   {
     "symbol": "KCG",
-    "dividend_yield": 4.87,
-    "last": 11.9,
-    "chg_pct": 35.5,
-    "return20": 9.09
+    "dividend_yield": 4.83,
+    "last": 12.0,
+    "chg_pct": 35.5
+  },
+  {
+    "symbol": "BAM",
+    "dividend_yield": 4.76,
+    "last": 6.3,
+    "chg_pct": -61.5
   },
   {
     "symbol": "RJH",
-    "dividend_yield": 4.58,
-    "last": 18.55,
-    "chg_pct": 110.7,
-    "return20": 3.31
+    "dividend_yield": 4.56,
+    "last": 18.65,
+    "chg_pct": 110.7
   },
   {
     "symbol": "WHAUP",
-    "dividend_yield": 4.52,
-    "last": 6.2,
-    "chg_pct": 47.3,
-    "return20": -4.29
+    "dividend_yield": 4.55,
+    "last": 6.16,
+    "chg_pct": 47.3
   },
   {
     "symbol": "CHAO",
-    "dividend_yield": 4.45,
-    "last": 3.82,
-    "chg_pct": 52.4,
-    "return20": -2.04
+    "dividend_yield": 4.4,
+    "last": 3.86,
+    "chg_pct": 52.4
+  },
+  {
+    "symbol": "NSL",
+    "dividend_yield": 4.38,
+    "last": 23.95,
+    "chg_pct": 1.7
   },
   {
     "symbol": "CHG",
-    "dividend_yield": 4.38,
-    "last": 1.6,
-    "chg_pct": 12.9,
-    "return20": -7.91
+    "dividend_yield": 4.32,
+    "last": 1.62,
+    "chg_pct": 12.9
   },
   {
-    "symbol": "S",
-    "dividend_yield": 4.08,
-    "last": 0.49,
-    "chg_pct": 1611.4,
-    "return20": -3.85
+    "symbol": "OSP",
+    "dividend_yield": 4.24,
+    "last": 20.05,
+    "chg_pct": 7.6
+  },
+  {
+    "symbol": "AUCT",
+    "dividend_yield": 4.14,
+    "last": 3.62,
+    "chg_pct": -60.7
   },
   {
     "symbol": "LH",
-    "dividend_yield": 4.05,
-    "last": 3.7,
-    "chg_pct": -32.0,
-    "return20": 3.93
+    "dividend_yield": 4.03,
+    "last": 3.72,
+    "chg_pct": -32.0
   },
   {
     "symbol": "CPN",
-    "dividend_yield": 4.02,
-    "last": 64.75,
-    "chg_pct": 5.0,
-    "return20": 1.17
+    "dividend_yield": 4.0,
+    "last": 65.0,
+    "chg_pct": 5.0
+  },
+  {
+    "symbol": "S",
+    "dividend_yield": 4.0,
+    "last": 0.5,
+    "chg_pct": 1611.4
   },
   {
     "symbol": "PSH",
-    "dividend_yield": 3.41,
-    "last": 3.52,
-    "chg_pct": 47.8,
-    "return20": -0.56
+    "dividend_yield": 3.37,
+    "last": 3.56,
+    "chg_pct": 47.8
   },
   {
     "symbol": "CPALL",
-    "dividend_yield": 3.37,
-    "last": 50.5,
-    "chg_pct": 8.8,
-    "return20": 0.99
+    "dividend_yield": 3.35,
+    "last": 50.75,
+    "chg_pct": 8.8
+  },
+  {
+    "symbol": "CPAXT",
+    "dividend_yield": 3.16,
+    "last": 15.8,
+    "chg_pct": -39.6
   },
   {
     "symbol": "BGC",
-    "dividend_yield": 3.02,
-    "last": 5.3,
-    "chg_pct": 17.8,
-    "return20": -0.75
+    "dividend_yield": 3.01,
+    "last": 5.32,
+    "chg_pct": 17.8
   },
   {
     "symbol": "IRPC",
     "dividend_yield": 2.83,
     "last": 2.12,
-    "chg_pct": 612.4,
-    "return20": 0.96
+    "chg_pct": 612.4
   },
   {
     "symbol": "SCC",
-    "dividend_yield": 2.55,
-    "last": 235.0,
-    "chg_pct": 13.4,
-    "return20": 2.63
+    "dividend_yield": 2.58,
+    "last": 233.0,
+    "chg_pct": 13.4
   },
   {
     "symbol": "PTTGC",
-    "dividend_yield": 2.17,
-    "last": 36.8,
-    "chg_pct": 376.9,
-    "return20": -2.12
+    "dividend_yield": 2.19,
+    "last": 36.6,
+    "chg_pct": 376.9
   },
   {
     "symbol": "EASTW",
-    "dividend_yield": 1.32,
-    "last": 3.04,
-    "chg_pct": 3584.4,
-    "return20": -7.78
+    "dividend_yield": 1.3,
+    "last": 3.08,
+    "chg_pct": 3584.4
   }
 ]
