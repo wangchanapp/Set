@@ -1,6 +1,52 @@
 {
   "symbol": "EKH",
-  "business": "",
+  "business": "บริษัทประกอบกิจการสถานพยาบาลประเภทที่รับผู้ป่วยไว้ค้างคืน ในลักษณะโรงพยาบาลทั่วไป (General Hospital) ภายใต้ชื่อ \"โรงพยาบาลเอกชัย\"\n",
   "news": "",
-  "est_dividend": "0.3"
+  "factsheet": [
+    {
+      "year": "2023",
+      "amount": 297
+    },
+    {
+      "year": "2024",
+      "amount": 280
+    },
+    {
+      "year": "2025",
+      "amount": 262
+    },
+    {
+      "year": "9m2025",
+      "amount": 180
+    },
+    {
+      "year": "9m2026",
+      "amount": 183
+    }
+  ],
+  "est_dividend": "0.3",
+  "name": "บริษัท เอกชัยการแพทย์ จำกัด (มหาชน)",
+  "chg_pct": 1.8,
+  "dividendByYear": [
+    {
+      "year": 2021,
+      "dividend": 0.25
+    },
+    {
+      "year": 2022,
+      "dividend": 0.32
+    },
+    {
+      "year": 2023,
+      "dividend": 0.3
+    },
+    {
+      "year": 2024,
+      "dividend": 0.55
+    },
+    {
+      "year": 2025,
+      "dividend": 0.3
+    }
+  ]
 }
