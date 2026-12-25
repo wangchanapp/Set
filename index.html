@@ -126,50 +126,6 @@
     margin-top:3px;
   }
 
-  /* Stats Summary */
-  .stats-grid{
-    position:relative;
-    z-index:1;
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:14px;
-    margin-bottom:22px;
-  }
-  .stat-box{
-    background:linear-gradient(180deg,#fffdf8 0%,#fbf3dd 100%);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:14px 18px;
-    display:flex;
-    flex-direction:column;
-    gap:4px;
-    transition:transform .2s ease, box-shadow .2s ease;
-  }
-  .stat-box:hover{
-    transform:translateY(-2px);
-    box-shadow:0 8px 18px rgba(122,84,18,.08);
-  }
-  .stat-label{
-    font-size:12px;
-    font-weight:600;
-    color:var(--muted);
-    text-transform:uppercase;
-    letter-spacing:.5px;
-  }
-  .stat-value{
-    font-size:22px;
-    font-weight:800;
-    color:var(--ink);
-    line-height:1.2;
-  }
-  .stat-value.green{color:var(--up)}
-  .stat-value.gold{color:var(--gold-dark)}
-  .stat-note{
-    font-size:12px;
-    color:var(--ink-soft);
-    font-weight:500;
-  }
-
   /* Toolbar */
   .toolbar{
     position:relative;
@@ -215,6 +171,44 @@
   .sort-hint{
     font-size:12.5px;
     color:var(--muted);
+  }
+  .trend-link{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;border-radius:999px;
+    border:1px solid var(--line);background:#fffdf8;
+    color:var(--gold-dark);font-size:13px;font-weight:700;
+    text-decoration:none;transition:border-color .15s, transform .15s;
+  }
+  .trend-link:hover{border-color:var(--gold-bright);transform:translateY(-1px)}
+  .yield-filter{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .yield-filter-label{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--muted);
+  }
+  .yield-btn{
+    padding:7px 14px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:#fffdf8;
+    color:var(--ink-soft);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s, transform .15s;
+  }
+  .yield-btn:hover{border-color:var(--gold-bright);color:var(--gold-dark);transform:translateY(-1px)}
+  .yield-btn.active{
+    background:linear-gradient(135deg,#34a853,#15803d);
+    border-color:#15803d;
+    color:#fff;
+    box-shadow:0 4px 10px rgba(21,128,61,.25);
   }
 
   /* Table */
@@ -427,13 +421,11 @@
     .logo-icon{width:42px;height:42px}
     .logo-text{font-size:21px}
     .logo-sub{font-size:12px}
-    .stats-grid{grid-template-columns:1fr;gap:8px;margin-bottom:14px}
-    .stat-box{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px}
-    .stat-value{font-size:17px}
-    .stat-note{display:none}
     .toolbar{gap:8px;margin-bottom:10px}
     .search-box{max-width:none}
     .sort-hint{font-size:11.5px}
+    .yield-filter{gap:4px}
+    .yield-btn{padding:6px 11px;font-size:12px}
 
     table{font-size:12.5px}
     thead th{padding:10px 5px;font-size:10.5px;letter-spacing:.2px}
@@ -478,9 +470,8 @@
           <span class="logo-sub">SET Stock High Dividend Yield Watchlist</span>
         </div>
       </h1>
+      <a class="trend-link" href="stock-trend.html">Stock Trend →</a>
     </div>
-
-    <div class="stats-grid" id="statsGrid"></div>
 
     <div class="toolbar">
       <div class="search-box">
@@ -489,6 +480,12 @@
           <path d="M20 20l-3.5-3.5"></path>
         </svg>
         <input type="text" id="searchInput" placeholder="ค้นหาชื่อหุ้น เช่น MEB, ASP..." aria-label="ค้นหาชื่อหุ้น">
+      </div>
+      <div class="yield-filter" role="group" aria-label="กรองตาม Yield">
+        <span class="yield-filter-label">Yield:</span>
+        <button type="button" class="yield-btn" data-yield="6" aria-pressed="false">&gt;6%</button>
+        <button type="button" class="yield-btn active" data-yield="7" aria-pressed="true">&gt;7%</button>
+        <button type="button" class="yield-btn" data-yield="8" aria-pressed="false">&gt;8%</button>
       </div>
       <div class="sort-hint">คลิกที่หัวตารางเพื่อเรียงลำดับได้ค่ะ</div>
     </div>
@@ -556,6 +553,7 @@ let allRows = [];
 let sortKey = "dividend_yield";
 let sortDir = "desc";
 let searchQuery = "";
+let yieldThreshold = 7;
 
 const trendBadge = n => {
   const txt = `${n > 0 ? "+" : ""}${n.toFixed(1)}%`;
@@ -588,31 +586,6 @@ function normalize(data){
   return rows;
 }
 
-function renderStats(rows){
-  const maxYield = Math.max(...rows.map(r => r.dividend_yield));
-  const topStock = rows.find(r => r.dividend_yield === maxYield);
-  const avgYield = rows.reduce((s, r) => s + r.dividend_yield, 0) / rows.length;
-  const gainerCount = rows.filter(r => r.chg_pct > 0).length;
-
-  $("statsGrid").innerHTML = `
-    <div class="stat-box">
-      <span class="stat-label">Top Dividend Yield</span>
-      <span class="stat-value green num">${maxYield.toFixed(2)}%</span>
-      <span class="stat-note">อันดับ 1: ${esc(topStock.symbol)}</span>
-    </div>
-    <div class="stat-box">
-      <span class="stat-label">Average Yield</span>
-      <span class="stat-value gold num">${avgYield.toFixed(2)}%</span>
-      <span class="stat-note">ค่าเฉลี่ยจาก ${rows.length} หลักทรัพย์</span>
-    </div>
-    <div class="stat-box">
-      <span class="stat-label">Watchlist</span>
-      <span class="stat-value num">${rows.length} หุ้น</span>
-      <span class="stat-note">เติบโตเป็นบวก ${gainerCount} ตัว</span>
-    </div>
-  `;
-}
-
 function sortArrow(key){
   if(sortKey !== key) return `<span class="sort-ind">⇅</span>`;
   return `<span class="sort-ind">${sortDir === "asc" ? "▲" : "▼"}</span>`;
@@ -620,7 +593,7 @@ function sortArrow(key){
 
 function renderTable(){
   const q = searchQuery.trim().toUpperCase();
-  const filtered = q ? allRows.filter(r => r.symbol.includes(q)) : [...allRows];
+  const filtered = allRows.filter(r => r.dividend_yield > yieldThreshold && (!q || r.symbol.includes(q)));
 
   filtered.sort((a, b) => {
     let vA = a[sortKey], vB = b[sortKey];
@@ -629,7 +602,7 @@ function renderTable(){
   });
 
   if(!filtered.length){
-    $("tableWrap").innerHTML = `<p class="empty">ไม่พบหุ้นที่ตรงกับ "${esc(searchQuery)}" ค่ะ</p>`;
+    $("tableWrap").innerHTML = `<p class="empty">${q ? `ไม่พบหุ้นที่ตรงกับ "${esc(searchQuery)}" ค่ะ` : `ไม่พบหุ้น Yield &gt; ${yieldThreshold}% ค่ะ`}</p>`;
     return;
   }
 
@@ -689,13 +662,24 @@ async function load(){
   }catch(e){
     allRows = normalize(FALLBACK_DATA);
   }
-  renderStats(allRows);
   renderTable();
 }
 
 $("searchInput").addEventListener("input", e => {
   searchQuery = e.target.value;
   renderTable();
+});
+
+document.querySelectorAll(".yield-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    yieldThreshold = +btn.dataset.yield;
+    document.querySelectorAll(".yield-btn").forEach(b => {
+      const active = b === btn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    renderTable();
+  });
 });
 
 load();

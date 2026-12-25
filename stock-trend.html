@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Trend — 1M Top 10 Gainers / Losers (20-Day Return)</title>
+<meta name="description" content="Gold-themed stock trend: 1M Top 10 Gainers and 1M Top 10 Losers by 20-day return, loaded from dividends.json.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-cream: #fcf7e8;
+    --bg-glow: #fae8b4;
+    --card: rgba(255, 253, 247, 0.92);
+    --card-solid: #fffdf7;
+    --ink: #2c1e0b;
+    --ink-soft: #634d2e;
+    --muted: #8c7853;
+    --line: #ebdcb8;
+    --line-soft: #f3e8ce;
+    --gold-dark: #7a5412;
+    --gold: #b8860b;
+    --gold-bright: #d4a428;
+    --gold-soft: #f7ebc8;
+    --up: #15803d;
+    --up-bg: #e6f6ec;
+    --down: #b91c1c;
+    --down-bg: #fdeaea;
+    --radius: 22px;
+    --shadow: 0 18px 45px -12px rgba(122, 84, 18, 0.16), 0 4px 12px rgba(122, 84, 18, 0.06);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:
+      radial-gradient(900px 500px at 10% -5%, var(--bg-glow) 0%, transparent 60%),
+      radial-gradient(700px 450px at 95% 10%, #fdf0cc 0%, transparent 55%),
+      var(--bg-cream);
+    color:var(--ink);
+    font-family:"Plus Jakarta Sans","Noto Sans Thai",system-ui,-apple-system,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .num{font-variant-numeric:tabular-nums}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+  main{flex:1;padding:32px 0 36px}
+
+  /* Main Card */
+  .card{
+    background:var(--card);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--line);
+    border-top:4px solid var(--gold-bright);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .decor{
+    position:absolute;
+    right:18px;
+    top:14px;
+    width:112px;
+    height:84px;
+    opacity:.88;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* Header */
+  .header{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:22px;
+    padding-right:100px;
+  }
+  .logo{
+    margin:0;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .logo-icon{
+    width:52px;
+    height:52px;
+    flex:0 0 auto;
+    filter:drop-shadow(0 6px 12px rgba(122,84,18,.22));
+    transition:transform .3s ease;
+  }
+  .logo:hover .logo-icon{transform:rotate(-6deg) scale(1.04)}
+  .logo-title{display:flex;flex-direction:column}
+  .logo-text{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:-0.3px;
+    line-height:1.1;
+  }
+  .logo-text .gold{
+    background:linear-gradient(135deg,#8c6112 0%,#d4a428 55%,#9e6f14 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .logo-text .spark{color:var(--gold-bright)}
+  .logo-sub{font-size:13px;color:var(--muted);font-weight:500;margin-top:3px}
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;border-radius:999px;
+    border:1px solid var(--line);background:#fffdf8;
+    color:var(--gold-dark);font-size:13px;font-weight:700;
+    text-decoration:none;transition:border-color .15s, transform .15s;
+  }
+  .back-link:hover{border-color:var(--gold-bright);transform:translateY(-1px)}
+
+  /* Sections */
+  .section{position:relative;z-index:1;margin-bottom:28px}
+  .section:last-child{margin-bottom:0}
+  .section-head{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    margin-bottom:12px;
+  }
+  .section-title{
+    margin:0;font-size:20px;font-weight:800;letter-spacing:-0.2px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:4px 12px;border-radius:999px;
+    font-size:12.5px;font-weight:800;border:1px solid transparent;
+  }
+  .section-badge.up{color:var(--up);background:var(--up-bg);border-color:rgba(21,128,61,.25)}
+  .section-badge.down{color:var(--down);background:var(--down-bg);border-color:rgba(185,28,28,.25)}
+  .section-badge svg{width:13px;height:13px;display:block}
+
+  /* Table */
+  .table-shell{
+    position:relative;z-index:1;
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow-x:auto;
+    background:var(--card-solid);
+  }
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  thead th{
+    background:linear-gradient(180deg,#fcf5e1,#f6ebd0);
+    color:var(--ink-soft);
+    font-size:12px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.5px;text-align:right;
+    padding:13px 16px;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  thead th.left{text-align:left}
+  thead th.center{text-align:center}
+  tbody tr{border-bottom:1px solid var(--line-soft);transition:background .15s ease}
+  tbody tr:last-child{border-bottom:none}
+  tbody tr:hover{background:#fcf6e4}
+  td{padding:14px 16px;text-align:right;white-space:nowrap;vertical-align:middle}
+  td.left{text-align:left}
+  td.center{text-align:center}
+
+  /* Rank Badge */
+  .rank{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;border-radius:50%;
+    font-size:12.5px;font-weight:800;color:var(--muted);background:#f3ead2;
+  }
+  .rank.r1{background:linear-gradient(135deg,#ffe27a,#c99212);color:#3d2804;box-shadow:0 3px 8px rgba(201,146,18,.35)}
+  .rank.r2{background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#1f2937}
+  .rank.r3{background:linear-gradient(135deg,#f3c79e,#b4692c);color:#3b1f09}
+
+  /* Symbol */
+  .symbol-link{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:800;font-size:15.5px;color:var(--gold-dark);
+    text-decoration:none;padding:4px 10px 4px 8px;
+    border-radius:10px;background:rgba(212,164,40,.10);
+    transition:background .15s, transform .15s;
+  }
+  .symbol-link:hover{background:rgba(212,164,40,.22);transform:translateX(2px)}
+
+  /* Return20 with bar */
+  .return-wrap{display:inline-flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:110px}
+  .return-val{font-weight:800;font-size:15.5px}
+  .return-val.up{color:var(--up)}
+  .return-val.down{color:var(--down)}
+  .return-bar{width:100%;height:6px;border-radius:999px;background:#e9e2cc;overflow:hidden}
+  .return-bar > span{display:block;height:100%;border-radius:999px}
+  .return-bar.up > span{background:linear-gradient(90deg,#34a853,#15803d)}
+  .return-bar.down > span{background:linear-gradient(90deg,#ef4444,#b91c1c)}
+
+  .empty{padding:36px 20px;text-align:center;color:var(--muted);font-size:15px;margin:0}
+
+  /* Walking Cat Stage */
+  .walking-cat-stage{position:relative;overflow:hidden;min-height:107px;margin-top:auto;width:100%}
+  .cat-ground{position:absolute;left:0;right:0;bottom:0;height:46px;z-index:0;pointer-events:none}
+  .cat-ground svg{width:100%;height:100%;display:block}
+  .walking-cat{
+    position:absolute;bottom:0;left:0;width:140px;height:107px;z-index:1;
+    background-image:url("cat_frames/sprite-sheet.png");
+    background-repeat:no-repeat;background-size:1260px 107px;
+    will-change:transform;pointer-events:none;
+  }
+
+  @media (max-width:760px){
+    .wrap{padding:0 10px}
+    main{padding:14px 0 24px}
+    .card{padding:16px 10px;border-radius:16px}
+    .header{padding-right:0;margin-bottom:14px}
+    .decor{width:64px;height:48px;opacity:.4;right:6px;top:6px}
+    .logo-icon{width:42px;height:42px}
+    .logo-text{font-size:21px}
+    .logo-sub{font-size:12px}
+    .section-title{font-size:17px}
+    table{font-size:12.5px}
+    thead th{padding:10px 5px;font-size:10.5px;letter-spacing:.2px}
+    thead th.rank-col{width:36px}
+    td{padding:10px 5px}
+    .rank{width:22px;height:22px;font-size:11px}
+    .symbol-link{font-size:12.5px;padding:3px 6px;border-radius:7px}
+    .return-wrap{min-width:0;gap:3px}
+    .return-val{font-size:12.5px}
+    .return-bar{height:4px;width:54px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <article class="card">
+    <img class="decor" src="decor-cartoon-3.svg" alt="" aria-hidden="true">
+
+    <div class="header">
+      <h1 class="logo">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <radialGradient id="logo-coin" cx=".35" cy=".3" r=".85">
+              <stop offset="0" stop-color="#fff09a"/>
+              <stop offset=".55" stop-color="#d9b13a"/>
+              <stop offset="1" stop-color="#8c6812"/>
+            </radialGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" fill="url(#logo-coin)" stroke="#7a5412" stroke-width="1.6"/>
+          <circle cx="24" cy="24" r="15.5" fill="none" stroke="#7a5412" stroke-width="1" opacity=".55"/>
+          <path d="M13 31 L19.5 25.5 L24.5 28.5 L33 18.5" fill="none" stroke="#5c3d0a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27.5 18.5 L33 18.5 L33 24" fill="none" stroke="#5c3d0a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 9 L8 12 L11 13 L8 14 L7 17 L6 14 L3 13 L6 12 Z" fill="#c99a2e"/>
+          <path d="M43 7 L44 9.5 L46.5 10.5 L44 11.5 L43 14 L41.5 11.5 L39 10.5 L41.5 9.5 Z" fill="#15803d"/>
+        </svg>
+        <div class="logo-title">
+          <span class="logo-text">Stock <span class="gold">Trend</span> <span class="spark">✦</span></span>
+          <span class="logo-sub">1M Top 10 Gainers / Losers · 20-Day Return (return20) · SET Stock</span>
+        </div>
+      </h1>
+      <a class="back-link" href="index.html">← Dividend Ranking</a>
+    </div>
+
+    <section class="section" aria-labelledby="gainTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="gainTitle">1M Top 10 Gainers
+          <span class="section-badge up">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            เพิ่มที่สุด
+          </span>
+        </h2>
+      </div>
+      <div class="table-shell" id="gainWrap"></div>
+    </section>
+
+    <section class="section" aria-labelledby="lossTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="lossTitle">1M Top 10 Losers
+          <span class="section-badge down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            ลดที่สุด
+          </span>
+        </h2>
+      </div>
+      <div class="table-shell" id="lossWrap"></div>
+    </section>
+  </article>
+</main>
+
+<div class="walking-cat-stage" id="walkingCatStage">
+  <div class="cat-ground" aria-hidden="true">
+    <svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ground-gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#eef0c8"/>
+          <stop offset=".45" stop-color="#dfe6a8"/>
+          <stop offset="1" stop-color="#c8cf8f"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 18 Q 80 10 160 16 T 320 14 T 480 18 T 640 12 T 800 16 T 960 14 T 1120 18 T 1200 15 L1200 46 L0 46 Z" fill="url(#ground-gold)"/>
+      <path d="M0 26 Q 120 22 240 26 T 480 24 T 720 26 T 960 24 T 1200 26 L1200 46 L0 46 Z" fill="#b7c37e" opacity=".55"/>
+      <g fill="#7fae4d">
+        <path d="M40 32 L42 20 L46 30 L50 18 L54 32 Z"/>
+        <path d="M210 34 L212 22 L216 32 L220 20 L224 34 Z"/>
+        <path d="M390 33 L392 21 L396 31 L400 19 L404 33 Z"/>
+        <path d="M570 34 L572 22 L576 32 L580 20 L584 34 Z"/>
+        <path d="M750 33 L752 21 L756 31 L760 19 L764 33 Z"/>
+        <path d="M930 34 L932 22 L936 32 L940 20 L944 34 Z"/>
+        <path d="M1110 33 L1112 21 L1116 31 L1120 19 L1124 33 Z"/>
+      </g>
+      <g>
+        <ellipse cx="130" cy="38" rx="11" ry="4" fill="#9a8f7a"/>
+        <ellipse cx="335" cy="40" rx="9" ry="3.5" fill="#c9b98a"/>
+        <ellipse cx="650" cy="39" rx="12" ry="4" fill="#8f8574"/>
+        <ellipse cx="860" cy="38" rx="9" ry="3.5" fill="#c9b98a"/>
+        <ellipse cx="1035" cy="40" rx="11" ry="4" fill="#9a8f7a"/>
+      </g>
+      <g>
+        <g transform="translate(85 28)"><circle r="3.5" fill="#f6a8c8"/><circle r="1.6" fill="#ffd76a"/></g>
+        <g transform="translate(280 27)"><circle r="3.5" fill="#ffcf6a"/><circle r="1.6" fill="#e86a8a"/></g>
+        <g transform="translate(480 28)"><circle r="3.5" fill="#f6a8c8"/><circle r="1.6" fill="#ffd76a"/></g>
+        <g transform="translate(700 27)"><circle r="3.5" fill="#ffcf6a"/><circle r="1.6" fill="#e86a8a"/></g>
+        <g transform="translate(905 28)"><circle r="3.5" fill="#f6a8c8"/><circle r="1.6" fill="#ffd76a"/></g>
+        <g transform="translate(1180 27)"><circle r="3.5" fill="#ffcf6a"/><circle r="1.6" fill="#e86a8a"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="walking-cat" id="walkingCat" aria-hidden="true"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Fallback = top 10 gain + top 10 loss from dividends.json (when fetch fails)
+const FALLBACK_DATA = [
+  { symbol: "GABLE", return20: 10.7 }, { symbol: "KCG", return20: 9.09 },
+  { symbol: "MFEC", return20: 8.1 }, { symbol: "VCOM", return20: 6.84 },
+  { symbol: "RBF", return20: 5.11 }, { symbol: "SPALI", return20: 4.45 },
+  { symbol: "ITC", return20: 4.41 }, { symbol: "MEB", return20: 3.96 },
+  { symbol: "LH", return20: 3.93 }, { symbol: "TVO", return20: 3.62 },
+  { symbol: "TASCO", return20: -8.26 }, { symbol: "CHG", return20: -7.91 },
+  { symbol: "EASTW", return20: -7.78 }, { symbol: "TACC", return20: -6.05 },
+  { symbol: "NEO", return20: -5.88 }, { symbol: "WHAUP", return20: -4.29 },
+  { symbol: "S", return20: -3.85 }, { symbol: "ADVICE", return20: -3.81 },
+  { symbol: "TNR", return20: -3.28 }, { symbol: "EGCO", return20: -2.61 }
+];
+
+function normalize(data){
+  if(!Array.isArray(data)) throw new Error("dividends.json is not an array");
+  const rows = data.filter(r => r && typeof r.symbol === "string" && r.symbol.trim()
+      && Number.isFinite(+r.return20))
+    .map(r => ({ symbol: r.symbol.trim().toUpperCase(), return20: +r.return20 }));
+  if(!rows.length) throw new Error("No valid return20 rows in dividends.json");
+  return rows;
+}
+
+function renderTable(rows, wrapId){
+  const maxAbs = Math.max(...rows.map(r => Math.abs(r.return20)), 1);
+  if(!rows.length){
+    $(wrapId).innerHTML = `<p class="empty">ไม่มีข้อมูลค่ะ</p>`;
+    return;
+  }
+  $(wrapId).innerHTML = `<table>
+    <thead><tr>
+      <th class="center rank-col" style="cursor:default">#</th>
+      <th class="left">Symbol</th>
+      <th class="center">Return 20 วัน</th>
+    </tr></thead>
+    <tbody>
+      ${rows.map((r, i) => {
+        const rankClass = i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : "";
+        const barPct = Math.max(8, Math.round((Math.abs(r.return20) / maxAbs) * 100));
+        const dir = r.return20 >= 0 ? "up" : "down";
+        return `<tr>
+          <td class="center"><span class="rank ${rankClass} num">${i + 1}</span></td>
+          <td class="left"><a class="symbol-link" href="stock-gold.html?symbol=${encodeURIComponent(r.symbol)}">${esc(r.symbol)}</a></td>
+          <td class="center">
+            <div class="return-wrap">
+              <span class="return-val ${dir} num">${r.return20 > 0 ? "+" : ""}${r.return20.toFixed(2)}%</span>
+              <div class="return-bar ${dir}"><span style="width:${barPct}%"></span></div>
+            </div>
+          </td>
+        </tr>`;
+      }).join("")}
+    </tbody>
+  </table>`;
+}
+
+function render(){
+  const gains = [...allRows].filter(r => r.return20 > 0).sort((a, b) => b.return20 - a.return20).slice(0, 10);
+  const losses = [...allRows].filter(r => r.return20 < 0).sort((a, b) => a.return20 - b.return20).slice(0, 10);
+  renderTable(gains, "gainWrap");
+  renderTable(losses, "lossWrap");
+}
+
+let allRows = [];
+
+async function load(){
+  try{
+    const res = await fetch("dividends.json", {cache: "no-store"});
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    allRows = normalize(await res.json());
+  }catch(e){
+    allRows = normalize(FALLBACK_DATA);
+  }
+  render();
+}
+load();
+</script>
+
+<script>
+  (function () {
+    const stage = document.getElementById('walkingCatStage');
+    const cat = document.getElementById('walkingCat');
+    if (!stage || !cat) return;
+    const FRAME_W = 140, FRAME_COUNT = 9, FRAME_MS = 130;
+    let frame = 0, x = 0, direction = 1;
+
+    function render() {
+      const maxX = Math.max(0, stage.clientWidth - FRAME_W);
+      x += direction * 4;
+      if (x >= maxX) { x = maxX; direction = -1; }
+      if (x <= 0) { x = 0; direction = 1; }
+      cat.style.transform = `translateX(${x}px) scaleX(${direction === -1 ? -1 : 1})`;
+      cat.style.backgroundPosition = `${-frame * FRAME_W}px 0px`;
+    }
+
+    setInterval(() => {
+      frame = (frame + 1) % FRAME_COUNT;
+      render();
+    }, FRAME_MS);
+
+    render();
+  })();
+</script>
+</body>
+</html>
