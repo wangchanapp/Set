@@ -1,6 +1,48 @@
 {
   "symbol": "FTREIT",
-  "business": "",
+  "business": "ลงทุนในกรรมสิทธิ์ (Freehold) และสิทธิการเช่า (Leasehold) ในอสังหาริมทรัพย์ประเภทอาคารคลังสินค้า และอาคารโรงงาน",
   "news": "",
-  "est_dividend": "0.77"
+  "est_dividend": "0.77",
+  "chg_pct": 8.0,
+  "factsheet": [
+    
+    {
+      "year": "2024",
+      "amount": 2493
+    },
+    {
+      "year": "2025",
+      "amount": 2558
+    },
+    {
+      "year": "9m2025",
+      "amount": 2789
+    },
+    {
+      "year": "9m2026",
+      "amount": 2965
+    }
+  ],
+  "dividendByYear": [
+    {
+      "year": 2022,
+      "dividend": 0.72
+    },
+    {
+      "year": 2023,
+      "dividend": 0.748
+    },
+    {
+      "year": 2024,
+      "dividend": 0.749
+    },
+    {
+      "year": 2025,
+      "dividend": 0.768
+    },
+    {
+      "year": 2026,
+      "dividend": 0.586
+    }
+  ]
 }
