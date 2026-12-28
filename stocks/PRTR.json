@@ -1,6 +1,48 @@
 {
   "symbol": "PRTR",
-  "business": "",
+  "business": "ให้บริการจัดหาบุคลากรและบริหารทรัพยากรบุคคล (HR Outsourcing) แบบครบวงจร และให้บริการสรรหาบุคลากร (Recruitment Services)",
   "news": "",
-  "est_dividend": "0.27"
+  "factsheet": [
+    {
+      "year": "2023",
+      "amount": 206
+    },
+    {
+      "year": "2024",
+      "amount": 227
+    },
+    {
+      "year": "2025",
+      "amount": 215
+    },
+    {
+      "year": "9m2025",
+      "amount": 171
+    },
+    {
+      "year": "9m2026",
+      "amount": 155
+    }
+  ],
+  "est_dividend": "0.27",
+  "name": "บริษัท พีอาร์ทีอาร์ กรุ๊ป จำกัด (มหาชน)",
+  "chg_pct": -9.1,
+  "dividendByYear": [
+    {
+      "year": 2023,
+      "dividend": 0.15
+    },
+    {
+      "year": 2024,
+      "dividend": 0.25
+    },
+    {
+      "year": 2025,
+      "dividend": 0.3
+    },
+    {
+      "year": 2026,
+      "dividend": 0.1
+    }
+  ]
 }
