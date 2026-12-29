@@ -50,9 +50,9 @@
     border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:13px;font-weight:700;
     text-decoration:none;white-space:nowrap;transition:border-color .15s, transform .15s}
   .nav-link:hover{border-color:var(--accent);transform:translateY(-1px)}
-  .symbol{font-size:clamp(38px,6.3vw,58px);line-height:1;font-weight:800;letter-spacing:-.02em;position:relative}
+  .symbol{font-size:clamp(34px,5.7vw,52px);line-height:1;font-weight:800;letter-spacing:-.02em;position:relative}
   .symbol span{color:var(--navy-2)}
-  .symbol .name{font-size:clamp(20px,3.6vw,31px);font-weight:600;color:var(--ink);letter-spacing:0}
+  .symbol .name{font-size:clamp(18px,3.2vw,28px);font-weight:600;color:var(--ink);letter-spacing:0}
   .chg-value{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.1}
   .chg-value.gain{color:var(--up)}
   .chg-value.loss{color:var(--down)}
@@ -87,6 +87,13 @@
     .card{padding:18px}
     .decor{width:180px;height:120px;opacity:.4}
     svg,.chart-wrap svg{min-width:0}
+    .header{flex-wrap:wrap;gap:10px}
+    .nav-links{flex-wrap:wrap}
+    .logo{gap:10px}
+    .logo-icon{width:42px;height:42px}
+    .logo-text{font-size:22px}
+    .logo-sub{font-size:12px;white-space:normal}
+    .logo-title{min-width:0}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -114,7 +121,7 @@
           </svg>
           <div class="logo-title">
             <span class="logo-text">Stock <span class="gold">Gold</span> <span class="spark">✦</span></span>
-            <span class="logo-sub">Gold-themed stock page · SET Stock</span>
+            <span class="logo-sub">SET Stock Information.</span>
           </div>
         </h1>
         <div class="nav-links">
@@ -176,10 +183,8 @@
         <input type="number" id="investInput" min="0" step="100" value="10000" inputmode="decimal" aria-label="เงินลงทุนเป็นบาท">
       </div>
       <div class="calc-stats">
-        <div class="calc-stat"><span class="calc-k">ราคาต่อหุ้น</span><span class="calc-v num" id="calcPrice">—</span></div>
         <div class="calc-stat"><span class="calc-k">ซื้อได้</span><span class="calc-v num" id="calcShares">—</span></div>
         <div class="calc-stat"><span class="calc-k">ปันผลต่อหุ้น / ปี</span><span class="calc-v num" id="calcPerShare">—</span></div>
-        <div class="calc-stat"><span class="calc-k">ปันผลต่อปี (บาท)</span><span class="calc-v num gain" id="calcYearly">—</span></div>
         <div class="calc-stat"><span class="calc-k">Dividend yield</span><span class="calc-v num" id="calcYield">—</span></div>
       </div>
       <p class="calc-note" id="calcNote"></p>
@@ -307,30 +312,27 @@ function setupCalc(d, last){
 }
 
 function updateCalc(){
-  const input=$("investInput"), price=$("calcPrice"), shares=$("calcShares"),
-        perShare=$("calcPerShare"), yearly=$("calcYearly"), yieldEl=$("calcYield"), note=$("calcNote");
+  const input=$("investInput"), shares=$("calcShares"),
+        perShare=$("calcPerShare"), yieldEl=$("calcYield"), note=$("calcNote");
   if(!calc) return;
   const amount = Math.max(0, +input.value || 0);
   const money = n => n.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
   if(calc.price===null || calc.price<=0){
-    price.textContent="—"; shares.textContent="—"; perShare.textContent="—";
-    yearly.textContent="—"; yieldEl.textContent="—";
+    shares.textContent="—"; perShare.textContent="—"; yieldEl.textContent="—";
     note.textContent = calc.perShare===null
       ? "ยังไม่มีทั้งราคาและข้อมูลปันผลในไฟล์นี้"
       : "ไม่มีราคาใน dividends.json จึงคำนวณจำนวนหุ้นไม่ได้";
     return;
   }
-  price.textContent = calc.price.toFixed(2);
   const bought = Math.floor(amount / calc.price);
   shares.textContent = bought.toLocaleString("en-US") + " หุ้น";
   if(calc.perShare===null){
-    perShare.textContent="—"; yearly.textContent="—"; yieldEl.textContent="—";
+    perShare.textContent="—"; yieldEl.textContent="—";
     note.textContent = `ซื้อได้ ${bought.toLocaleString("en-US")} หุ้น ที่ ${calc.price.toFixed(2)} บาท แต่ไฟล์นี้ไม่มีข้อมูลปันผล`;
     return;
   }
   perShare.textContent = calc.perShare.toFixed(2);
   const income = bought * calc.perShare;
-  yearly.textContent = money(income);
   yieldEl.textContent = (calc.perShare / calc.price * 100).toFixed(2) + "%";
   const rest = amount - bought * calc.price;
   note.textContent = `${bought.toLocaleString("en-US")} หุ้น × ${calc.perShare.toFixed(2)} บาท = ${money(income)} บาท/ปี`
