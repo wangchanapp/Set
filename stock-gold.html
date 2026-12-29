@@ -24,32 +24,66 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     box-shadow:var(--shadow);padding:22px;position:relative;overflow:hidden}
   .hero .card{border-top:3px solid var(--accent)}
-  .decor{position:absolute;right:0;top:0;width:280px;height:180px;opacity:.6;pointer-events:none}
+  .decor{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:280px;height:140px;
+    min-width:0;opacity:.6;pointer-events:none;z-index:0}
+  .business-wrap{position:relative}
   .dividend-decor{position:absolute;right:-14px;top:-10px;width:210px;height:110px;min-width:0;
     opacity:.9;pointer-events:none;z-index:0;transform:rotate(-10deg)}
   #dividendCard h2,#dividendChart{position:relative;z-index:1}
   @media (max-width:760px){
     .dividend-decor{width:150px;height:82px;min-width:0;opacity:.75}
   }
-  .symbol{font-size:clamp(42px,7vw,64px);line-height:1;font-weight:800;letter-spacing:-.02em;position:relative}
+  .header{position:relative;z-index:1;display:flex;flex-wrap:nowrap;align-items:center;
+    justify-content:space-between;gap:16px;margin-bottom:16px}
+  .logo{margin:0;display:flex;align-items:center;gap:14px}
+  .logo-icon{width:52px;height:52px;min-width:0;flex:0 0 auto;filter:drop-shadow(0 6px 12px rgba(122,84,18,.22));
+    transition:transform .3s ease}
+  .logo:hover .logo-icon{transform:rotate(-6deg) scale(1.04)}
+  .logo-title{display:flex;flex-direction:column}
+  .logo-text{font-size:28px;font-weight:800;letter-spacing:-0.3px;line-height:1.1}
+  .logo-text .gold{background:linear-gradient(135deg,#8c6112 0%,#d4a428 55%,#9e6f14 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo-text .spark{color:var(--accent)}
+  .logo-sub{font-size:13px;color:var(--muted);font-weight:500;margin-top:3px;white-space:nowrap}
+  .nav-links{display:flex;flex-wrap:nowrap;gap:8px}
+  .nav-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:13px;font-weight:700;
+    text-decoration:none;white-space:nowrap;transition:border-color .15s, transform .15s}
+  .nav-link:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .symbol{font-size:clamp(38px,6.3vw,58px);line-height:1;font-weight:800;letter-spacing:-.02em;position:relative}
   .symbol span{color:var(--navy-2)}
-  .symbol .name{font-size:clamp(22px,4vw,34px);font-weight:600;color:var(--ink);letter-spacing:0}
+  .symbol .name{font-size:clamp(20px,3.6vw,31px);font-weight:600;color:var(--ink);letter-spacing:0}
   .chg-value{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.1}
   .chg-value.gain{color:var(--up)}
   .chg-value.loss{color:var(--down)}
   .chg-value.flat{color:var(--muted)}
+  .chg-value.price{color:var(--navy)}
   .chg-label{margin:8px 0 0;color:var(--muted);font-size:14px;font-weight:600}
-  .business{margin:14px 0 0;color:#5a4a28;max-width:62ch;position:relative;white-space:pre-line}
+  .business{margin:14px 0 0;color:#5a4a28;max-width:62ch;position:relative;z-index:1;white-space:pre-line}
   .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
   h2{margin:0 0 14px;font-size:19px}
   h2 small{color:var(--muted);font-weight:500;font-size:13px}
   .chart-wrap{overflow-x:auto}
   svg{display:block;min-width:520px;width:100%;height:auto}
   .chart-wrap svg{min-width:520px}
   .news{font-size:16px;white-space:pre-line}
+  .calc-form{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+  .calc-label{font-size:13px;font-weight:700;color:var(--muted)}
+  .calc-form input{width:170px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:16px;font-weight:700;font-family:inherit}
+  .calc-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .calc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;
+    margin-top:16px;position:relative;z-index:1}
+  .calc-stat{background:rgba(255,253,246,.7);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .calc-k{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  .calc-v{display:block;font-size:22px;font-weight:800;line-height:1.15}
+  .calc-v.gain{color:var(--up)}
+  .calc-note{margin:12px 0 0;font-size:13px;color:var(--muted);position:relative;z-index:1}
   footer{padding:0 0 28px;color:var(--muted);font-size:13px;text-align:center}
   @media (max-width:760px){
     .hero,.grid{grid-template-columns:1fr}
+    .grid.three{grid-template-columns:1fr}
     .card{padding:18px}
     .decor{width:180px;height:120px;opacity:.4}
     svg,.chart-wrap svg{min-width:0}
@@ -61,43 +95,100 @@
 <main class="wrap">
   <section class="hero" aria-live="polite">
     <article class="card">
-      <svg class="decor" viewBox="0 0 280 180" aria-hidden="true">
-        <defs>
-          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#c99a2e"/>
-            <stop offset="1" stop-color="#1e7a3c"/>
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke-linecap="round">
-          <path d="M-10 55 C 50 25, 110 85, 170 55 S 270 35, 290 55" stroke="#c99a2e" stroke-width="2.5" opacity=".8"/>
-          <path d="M-10 90 C 50 60, 110 120, 170 90 S 270 70, 290 90" stroke="#7a5a1e" stroke-width="2" opacity=".6"/>
-          <path d="M-10 125 C 50 95, 110 155, 170 125 S 270 105, 290 125" stroke="#1e7a3c" stroke-width="2" opacity=".6"/>
-          <path d="M-10 160 C 50 135, 110 175, 170 155 S 270 140, 290 160" stroke="url(#g3)" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/>
-        </g>
-        <g fill="#c99a2e">
-          <circle cx="55" cy="45" r="5"/><circle cx="135" cy="75" r="5"/><circle cx="215" cy="50" r="5"/>
-          <circle cx="95" cy="115" r="4"/><circle cx="185" cy="110" r="4"/><circle cx="255" cy="135" r="4"/>
-        </g>
-        <g fill="#1e7a3c">
-          <circle cx="75" cy="85" r="4"/><circle cx="165" cy="135" r="4"/><circle cx="235" cy="85" r="4"/>
-        </g>
-      </svg>
+      <div class="header">
+        <h1 class="logo">
+          <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <radialGradient id="logo-coin" cx=".35" cy=".3" r=".85">
+                <stop offset="0" stop-color="#fff09a"/>
+                <stop offset=".55" stop-color="#d9b13a"/>
+                <stop offset="1" stop-color="#8c6812"/>
+              </radialGradient>
+            </defs>
+            <circle cx="24" cy="24" r="21" fill="url(#logo-coin)" stroke="#7a5412" stroke-width="1.6"/>
+            <circle cx="24" cy="24" r="15.5" fill="none" stroke="#7a5412" stroke-width="1" opacity=".55"/>
+            <path d="M13 31 L19.5 25.5 L24.5 28.5 L33 18.5" fill="none" stroke="#5c3d0a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27.5 18.5 L33 18.5 L33 24" fill="none" stroke="#5c3d0a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 9 L8 12 L11 13 L8 14 L7 17 L6 14 L3 13 L6 12 Z" fill="#c99a2e"/>
+            <path d="M43 7 L44 9.5 L46.5 10.5 L44 11.5 L43 14 L41.5 11.5 L39 10.5 L41.5 9.5 Z" fill="#15803d"/>
+          </svg>
+          <div class="logo-title">
+            <span class="logo-text">Stock <span class="gold">Gold</span> <span class="spark">✦</span></span>
+            <span class="logo-sub">Gold-themed stock page · SET Stock</span>
+          </div>
+        </h1>
+        <div class="nav-links">
+          <a class="nav-link" href="index.html">← Dividend Ranking</a>
+          <a class="nav-link" href="stock-trend.html">Stock Trend →</a>
+        </div>
+      </div>
       <div class="symbol" id="symbol">—</div>
-      <p class="business" id="business">Loading…</p>
+      <div class="business-wrap">
+        <svg class="decor" viewBox="0 0 280 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c99a2e"/>
+              <stop offset="1" stop-color="#1e7a3c"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke-linecap="round">
+            <path d="M-10 55 C 50 25, 110 85, 170 55 S 270 35, 290 55" stroke="#c99a2e" stroke-width="2.5" opacity=".8"/>
+            <path d="M-10 90 C 50 60, 110 120, 170 90 S 270 70, 290 90" stroke="#7a5a1e" stroke-width="2" opacity=".6"/>
+            <path d="M-10 125 C 50 95, 110 155, 170 125 S 270 105, 290 125" stroke="#1e7a3c" stroke-width="2" opacity=".6"/>
+            <path d="M-10 160 C 50 135, 110 175, 170 155 S 270 140, 290 160" stroke="url(#g3)" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/>
+          </g>
+          <g fill="#c99a2e">
+            <circle cx="55" cy="45" r="5"/><circle cx="135" cy="75" r="5"/><circle cx="215" cy="50" r="5"/>
+            <circle cx="95" cy="115" r="4"/><circle cx="185" cy="110" r="4"/><circle cx="255" cy="135" r="4"/>
+          </g>
+          <g fill="#1e7a3c">
+            <circle cx="75" cy="85" r="4"/><circle cx="165" cy="135" r="4"/><circle cx="235" cy="85" r="4"/>
+          </g>
+        </svg>
+        <p class="business" id="business">Loading…</p>
+      </div>
     </article>
   </section>
 
-  <div class="grid">
+  <div class="grid three">
     <article class="card">
-      <h2>Net Profit Gain/Loss <small>chg_pct</small></h2>
+      <h2 id="chgTitle">Net Profit Gain/Loss <small>chg_pct</small></h2>
       <div class="chg-value flat num" id="chgValue">—</div>
       <p class="chg-label" id="chgLabel">No change data</p>
+    </article>
+    <article class="card">
+      <h2 id="estDivTitle">Est Div <small>THB / share</small></h2>
+      <div class="chg-value flat num" id="estDivValue">—</div>
+      <p class="chg-label" id="estDivLabel">No estimate data</p>
+    </article>
+    <article class="card">
+      <h2 id="priceTitle">Price <small>last · dividends.json</small></h2>
+      <div class="chg-value flat num" id="priceValue">—</div>
+      <p class="chg-label" id="priceLabel">No price data</p>
+    </article>
+  </div>
+
+  <div class="grid">
+    <article class="card" id="calcCard">
+      <h2>Dividend calculator <small>ใส่เงินที่ลงทุน คำนวณหุ้นที่ซื้อได้ และปันผลต่อปี</small></h2>
+      <div class="calc-form">
+        <label class="calc-label" for="investInput">เงินลงทุน (บาท)</label>
+        <input type="number" id="investInput" min="0" step="100" value="10000" inputmode="decimal" aria-label="เงินลงทุนเป็นบาท">
+      </div>
+      <div class="calc-stats">
+        <div class="calc-stat"><span class="calc-k">ราคาต่อหุ้น</span><span class="calc-v num" id="calcPrice">—</span></div>
+        <div class="calc-stat"><span class="calc-k">ซื้อได้</span><span class="calc-v num" id="calcShares">—</span></div>
+        <div class="calc-stat"><span class="calc-k">ปันผลต่อหุ้น / ปี</span><span class="calc-v num" id="calcPerShare">—</span></div>
+        <div class="calc-stat"><span class="calc-k">ปันผลต่อปี (บาท)</span><span class="calc-v num gain" id="calcYearly">—</span></div>
+        <div class="calc-stat"><span class="calc-k">Dividend yield</span><span class="calc-v num" id="calcYield">—</span></div>
+      </div>
+      <p class="calc-note" id="calcNote"></p>
     </article>
   </div>
 
   <div class="grid">
     <article class="card">
-      <h2>Net profit trend <small>million THB</small></h2>
+      <h2 id="trendTitle">Net profit trend <small>million THB</small></h2>
       <div class="chart-wrap" id="chart"></div>
     </article>
   </div>
@@ -195,20 +286,88 @@ function normalize(data){
     .map(r => ({year:+r.year, dividend:+r.dividend}))
     .sort((a,b) => a.year - b.year) : [];
   const estDividend = (data.est_dividend !== undefined && data.est_dividend !== null && data.est_dividend !== "" && Number.isFinite(+data.est_dividend)) ? +data.est_dividend : null;
-  return {symbol:(data.symbol||"").toUpperCase(), name:data.name||"", business:data.business||"", news:data.news||"", rows, chg, dividends, estDividend};
+  const metric = data.metric === "net_investment_income" ? "net_investment_income" : "net_profit";
+  return {symbol:(data.symbol||"").toUpperCase(), name:data.name||"", business:data.business||"", news:data.news||"", rows, chg, dividends, estDividend, metric};
 }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function render(d){
+let calc = null;
+
+function setupCalc(d, last){
+  const est = Number.isFinite(d.estDividend) ? d.estDividend : null;
+  const latest = d.dividends.length ? d.dividends.at(-1) : null;
+  const perShare = est !== null ? est : (latest ? latest.dividend : null);
+  calc = {
+    price: Number.isFinite(last) ? last : null,
+    perShare,
+    source: est !== null ? "Est Div" : (latest ? `ปันผลจริงปี ${latest.year}` : "")
+  };
+  updateCalc();
+}
+
+function updateCalc(){
+  const input=$("investInput"), price=$("calcPrice"), shares=$("calcShares"),
+        perShare=$("calcPerShare"), yearly=$("calcYearly"), yieldEl=$("calcYield"), note=$("calcNote");
+  if(!calc) return;
+  const amount = Math.max(0, +input.value || 0);
+  const money = n => n.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+  if(calc.price===null || calc.price<=0){
+    price.textContent="—"; shares.textContent="—"; perShare.textContent="—";
+    yearly.textContent="—"; yieldEl.textContent="—";
+    note.textContent = calc.perShare===null
+      ? "ยังไม่มีทั้งราคาและข้อมูลปันผลในไฟล์นี้"
+      : "ไม่มีราคาใน dividends.json จึงคำนวณจำนวนหุ้นไม่ได้";
+    return;
+  }
+  price.textContent = calc.price.toFixed(2);
+  const bought = Math.floor(amount / calc.price);
+  shares.textContent = bought.toLocaleString("en-US") + " หุ้น";
+  if(calc.perShare===null){
+    perShare.textContent="—"; yearly.textContent="—"; yieldEl.textContent="—";
+    note.textContent = `ซื้อได้ ${bought.toLocaleString("en-US")} หุ้น ที่ ${calc.price.toFixed(2)} บาท แต่ไฟล์นี้ไม่มีข้อมูลปันผล`;
+    return;
+  }
+  perShare.textContent = calc.perShare.toFixed(2);
+  const income = bought * calc.perShare;
+  yearly.textContent = money(income);
+  yieldEl.textContent = (calc.perShare / calc.price * 100).toFixed(2) + "%";
+  const rest = amount - bought * calc.price;
+  note.textContent = `${bought.toLocaleString("en-US")} หุ้น × ${calc.perShare.toFixed(2)} บาท = ${money(income)} บาท/ปี`
+    + (rest >= 0.01 ? ` (เหลือเงิน ${money(rest)} บาท)` : "")
+    + (calc.source ? ` · ใช้${calc.source}` : "");
+}
+
+$("investInput").addEventListener("input", updateCalc);
+
+function render(d, last){
   document.title = d.name ? `${d.symbol}-${d.name} — SET Stock (Gold)` : `${d.symbol} — SET Stock (Gold)`;
   $("symbol").innerHTML = d.symbol ? `<span>${esc(d.symbol)}</span>${d.name ? `<span class="name">-${esc(d.name)}</span>` : ""}` : "—";
   $("business").textContent = d.business || "No business description in this file.";
+  const reit = d.metric === "net_investment_income";
+  const metricName = reit ? "Net investment income" : "Net profit";
+  $("chgTitle").innerHTML = `${metricName} Gain/Loss <small>chg_pct</small>`;
+  $("trendTitle").innerHTML = `${metricName} trend <small>million THB</small>`;
   const chgValue=$("chgValue"), chgLabel=$("chgLabel");
   if(d.chg===null){ chgValue.className="chg-value flat num"; chgValue.textContent="—"; chgLabel.textContent="No change data"; }
-  else if(d.chg>0){ chgValue.className="chg-value gain num"; chgValue.textContent=pct(d.chg); chgLabel.textContent="Net profit gain"; }
-  else if(d.chg<0){ chgValue.className="chg-value loss num"; chgValue.textContent=pct(d.chg); chgLabel.textContent="Net profit loss"; }
+  else if(d.chg>0){ chgValue.className="chg-value gain num"; chgValue.textContent=pct(d.chg); chgLabel.textContent=`${metricName} gain`; }
+  else if(d.chg<0){ chgValue.className="chg-value loss num"; chgValue.textContent=pct(d.chg); chgLabel.textContent=`${metricName} loss`; }
   else { chgValue.className="chg-value flat num"; chgValue.textContent="0.0%"; chgLabel.textContent="No change"; }
+  const estValue=$("estDivValue"), estLabel=$("estDivLabel");
+  if(d.estDividend===null || !Number.isFinite(d.estDividend)){
+    estValue.className="chg-value flat num"; estValue.textContent="—"; estLabel.textContent="No estimate data";
+  }else{
+    estValue.className="chg-value gain num"; estValue.textContent=d.estDividend.toFixed(2);
+    estLabel.textContent="Est. dividend per share";
+  }
+  const priceValue=$("priceValue"), priceLabel=$("priceLabel");
+  if(last===null || last===undefined || !Number.isFinite(last)){
+    priceValue.className="chg-value flat num"; priceValue.textContent="—"; priceLabel.textContent="No price data";
+  }else{
+    priceValue.className="chg-value price num"; priceValue.textContent=last.toFixed(2);
+    priceLabel.textContent="Last price (THB)";
+  }
+  setupCalc(d, last);
   $("news").textContent = d.news || "No news in this file.";
   $("newsCard").style.display = d.news ? "" : "none";
 
@@ -219,7 +378,7 @@ function render(d){
   const slot=chartW/d.rows.length, barW=Math.min(64, slot*.62);
   const zeroY = d.rows.some(r=>r.amount<0) ? pad.t+chartH/2 : pad.t+chartH;
   const y = v => zeroY - (v/maxAbs)*(d.rows.some(r=>r.amount<0)? chartH/2 : chartH);
-  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net profit bar chart">`;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${metricName} bar chart">`;
   [0,.5,1].forEach(f=>{ const yy=pad.t+chartH*f; svg+=`<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="#e8d9b0" stroke-dasharray="3 4"/>`; });
   svg+=`<line x1="${pad.l}" y1="${zeroY}" x2="${W-pad.r}" y2="${zeroY}" stroke="#cbb98a"/>`;
   d.rows.forEach((r,i)=>{
@@ -267,14 +426,21 @@ function renderDividendChart(dividends, estDividend){
 async function loadSymbol(symbol, {fallback=true}={}){
   symbol=(symbol||"KCG").toUpperCase();
   if(!validSymbol(symbol)) return;
+  const pricePromise = fetch("dividends.json", {cache:"no-store"})
+    .then(r => r.ok ? r.json() : [])
+    .catch(() => []);
+  let data;
   try{
     const res=await fetch(`stocks/${encodeURIComponent(symbol)}.json`, {cache:"no-store"});
     if(!res.ok) throw new Error(`HTTP ${res.status}`);
-    render(normalize(await res.json()));
+    data=normalize(await res.json());
   }catch(e){
-    if(fallback && FALLBACK[symbol]) render(normalize(FALLBACK[symbol]));
-    else { $("symbol").textContent=symbol; $("business").textContent="File not found."; }
+    if(fallback && FALLBACK[symbol]) data=normalize(FALLBACK[symbol]);
+    else { $("symbol").textContent=symbol; $("business").textContent="File not found."; return; }
   }
+  const rows=await pricePromise;
+  const row=Array.isArray(rows) ? rows.find(r => r && String(r.symbol||"").toUpperCase()===symbol) : null;
+  render(data, row && Number.isFinite(+row.last) ? +row.last : null);
 }
 
 const initial = new URLSearchParams(location.search).get("symbol") || "KCG";
